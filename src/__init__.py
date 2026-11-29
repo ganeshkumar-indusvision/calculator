@@ -2,8 +2,7 @@
 
 from src.apps.calculator_app import CalculatorApp
 from src.apps.runner_app import TaskRunnerApp
-from src.core.history import History
-from src.core.models import Calculation
+from src.history import Calculation, History
 from src.jobs.jobhelper import Job, JobState
 from src.core.calculator import Calculator
 from src.core.scientific import ScientificCalculator

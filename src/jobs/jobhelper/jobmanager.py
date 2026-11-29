@@ -6,8 +6,7 @@ import threading
 import time
 from pathlib import Path
 
-from src.core.history import History
-from src.core.models import Calculation
+from src.history import Calculation, History
 from src.jobs.jobhelper import Job, JobState
 from src.core.scientific import ScientificCalculator
 from src.config import JOBS_FILE

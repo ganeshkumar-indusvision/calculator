@@ -4,7 +4,7 @@ import json
 import threading
 from pathlib import Path
 
-from src.core.models import Calculation
+from src.history.models import Calculation
 from src.utils.writer import AtomicWriter
 
 class History:
