@@ -1,14 +1,77 @@
-"""Calculator app command handler table."""
+"""Calculator operand parsing, command table, and command handler table."""
+
+from decimal import Decimal, InvalidOperation
+
+
+class OperandParser:
+    """Parse and validate numeric operands."""
+
+    def _validate_input(self, command: tuple) -> bool:
+        """Return True if the command exists, otherwise print an error and return False."""
+        if command[0].lower() not in self.command_info:
+            self.logger.warning(f"Unknown command '{command[0]}'. Type 'help' to see options.")
+            return False
+        return True
+
+    def _convert_one(self, arg: str) -> int | float:
+        """Convert one argument string to a number (or resolve 'last'). Raises ValueError."""
+        if arg.lower() == "last":
+            last = self.history.last_result()
+            if last is None:
+                raise ValueError("No previous result yet")
+            return last
+        value = self._detect_numeric_type(arg)
+        if value is None:
+            raise ValueError(f"'{arg}' is not a valid number")
+        return value
+
+    def _convert_args(self, args: tuple) -> tuple | None:
+        """Convert argument strings to numbers; return None on error (after printing)."""
+        try:
+            return tuple(self._convert_one(arg) for arg in args)
+        except ValueError as e:
+            self.logger.warning("%s", e)
+            return None
+
+    def _detect_numeric_type(self, text: str) -> int | float | None:
+        """Convert text to a finite int/float, or None if not a number."""
+        try:
+            d = Decimal(text)
+        except InvalidOperation:
+            return None
+        if not d.is_finite():
+            return None
+        if d == d.to_integral_value():
+            return int(d)
+        return float(d)
 
 
 class CalculatorAppHandler:
     """Build the command table mapping names to bound handler methods.
     Input: none; `self` must be the app instance.
-    Output: sets `self.app_handlers`; returns None.
+    Output: sets `self.command_info` and `self.app_handlers`; returns None.
     """
-    def build_app_handlers(self):
-        """Return the command table with methods bound to this app instance."""
-        return {
+    def __init__(self) -> None:
+        self.command_info: dict[str, tuple[int, str, str]] = {
+            "add": (2, "Add two numbers","\nExample: \n> add 1 3 \n> 4"),
+            "sub": (2, "Subtract two numbers ","\nExample: \n> sub 5 2 \n> 3"),
+            "mul": (2, "Multiply two numbers ","\nExample: \n> mul 5 2 \n> 10"),
+            "div": (2, "Divide two numbers ","\nExample: \n> div 10 2 \n> 5"),
+            "pow": (2, "Raise a number to a power ","\nExample: \n> pow 2 3 \n> 8"),
+            "mod": (2, "Find the remainder of a division ","\nExample: \n> mod 10 3 \n> 1"),
+            "sqrt": (1, "Calculate the square root of a number ","\nExample: \n> sqrt 25 \n> 5"),
+            "abs": (1, "Calculate the absolute value of a number ","\nExample: \n> abs -10 \n> 10"),
+            "help": (0, "Show this help message ","\nExample: \n> help \n> Displays all available commands",),
+            "exit": (0, "Exit the calculator ","\nExample: \n> exit \n> Exits the calculator"),
+            "ms": (0, "Store the last result in memory ","\nExample: \n> ms \n> Result stored in memory"),
+            "mr": (0, "Recall the value from memory ","\nExample: \n> mr \n> 10"),
+            "mc": (0, "Clear the memory ","\nExample: \n> mc \n> Memory cleared"),
+            "history": (0, "Show the history of calculations ","\nExample: \n> history \n> Displays calculation history"),
+            "stats": (0, "Show statistics about the history ","\nExample: \n> stats \n> Displays calculation statistics"),
+            "clear": (0, "Clear the history of calculations ","\nExample: \n> clear \n> History cleared"),
+            "quit": (0, "Exit the calculator ","\nExample: \n> quit \n> Exits the calculator"),
+        }
+        self.app_handlers = {
             "help": self._help,
             "history": self._print_history,
             "stats": self._print_stats,
