@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 from src import Job, JobManager, JobNotFoundError, JobState, ScientificCalculator, Utils, History
-from tests.data import JobManagerData
+from tests.task_runner.data import JobManagerData
 
 
 class TestJobManager(unittest.TestCase):

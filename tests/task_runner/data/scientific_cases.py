@@ -1,4 +1,4 @@
-from tests.data.calculator_cases import TestCalculatorData
+from tests.calculator.data import TestCalculatorData
 
 
 class ScientificCalculatorData(TestCalculatorData):
