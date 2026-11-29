@@ -1,7 +1,7 @@
 import unittest
 import math
 
-from src.calculator import Calculator
+from src import Calculator
 from tests.data import TestCalculatorData
 
 

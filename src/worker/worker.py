@@ -1,6 +1,6 @@
 """Background worker threads."""
 
-from src.calculator.worker import Job, JobManager, queue, threading
+from src.worker import Job, JobManager, queue, threading
 
 class Worker:
     """Run queued jobs from a JobManager in a background thread.

@@ -28,7 +28,7 @@ class TestStructure(unittest.TestCase):
         self.assertEqual(list(REPO.glob("test_*.py")), [])
 
     def test_import_surface_exists(self):
-        import src.calculator as calc
+        import src as calc
         for name in PUBLIC_NAMES:
             self.assertTrue(hasattr(calc, name), name)
 

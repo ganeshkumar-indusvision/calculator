@@ -27,7 +27,7 @@ class TestCli(unittest.TestCase):
 class TestMain(unittest.TestCase):
     def test_main_no_flag_runs_calculator_app(self):
         from unittest.mock import patch
-        with patch("src.calculator.apps.calculator_app.CalculatorApp") as app:
+        with patch("src.apps.calculator_app.CalculatorApp") as app:
             from src.cli import main
             main([])
             app.assert_called_once_with()
@@ -35,7 +35,7 @@ class TestMain(unittest.TestCase):
 
     def test_main_worker_runs_task_runner_app(self):
         from unittest.mock import patch
-        with patch("src.calculator.apps.runner_app.TaskRunnerApp") as app:
+        with patch("src.apps.runner_app.TaskRunnerApp") as app:
             from src.cli import main
             main(["--worker", "2"])
             app.assert_called_once_with(num_workers=2)

@@ -6,16 +6,16 @@ import threading
 import time
 from pathlib import Path
 
-from src.calculator.core.history import History
-from src.calculator.core.models import Calculation
-from src.calculator.jobs.jobhelper import Job, JobState
-from src.calculator.core.scientific import ScientificCalculator
-from src.calculator.config import JOBS_FILE
-from src.calculator.utils.formatting import Utils
-from src.calculator.utils.writer import AtomicWriter
-from src.calculator.utils.logging_setup import configure_worker_logger
-from src.calculator.jobs.jobhelper import JobNotFoundError
-from src.calculator.jobs.jobhelper import JobViews
+from src.core.history import History
+from src.core.models import Calculation
+from src.jobs.jobhelper import Job, JobState
+from src.core.scientific import ScientificCalculator
+from src.config import JOBS_FILE
+from src.utils.formatting import Utils
+from src.utils.writer import AtomicWriter
+from src.utils.logging_setup import configure_worker_logger
+from src.jobs.jobhelper import JobNotFoundError
+from src.jobs.jobhelper import JobViews
 
 class JobManager(JobViews):
     """Manage queued calculation jobs and their persisted state.

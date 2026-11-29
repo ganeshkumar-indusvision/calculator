@@ -39,9 +39,9 @@ def main(argv=None) -> int:
     """Dispatch: no flag -> CalculatorApp; --worker [N] -> TaskRunnerApp."""
     args = build_parser().parse_args(argv)
     if args.worker is None:
-        from src.calculator.apps.calculator_app import CalculatorApp
+        from src.apps.calculator_app import CalculatorApp
         CalculatorApp().run()
     else:
-        from src.calculator.apps.runner_app import TaskRunnerApp
+        from src.apps.runner_app import TaskRunnerApp
         TaskRunnerApp(num_workers=args.worker).run()
     return 0

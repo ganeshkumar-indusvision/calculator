@@ -5,8 +5,8 @@ from pathlib import Path
 import tempfile
 import json
 
-import src.calculator as calculator
-from src.calculator import Calculator, History, Calculation, CalculatorApp
+import src as calculator
+from src import Calculator, History, Calculation, CalculatorApp
 from tests.data import TestCalculatorData
 
 

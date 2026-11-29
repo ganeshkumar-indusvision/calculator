@@ -1,6 +1,6 @@
 """Runner command handlers mixin."""
 
-from src.calculator.jobs.jobhelper import InvalidJobError, JobNotFoundError, JobState
+from src.jobs.jobhelper import InvalidJobError, JobNotFoundError, JobState
 
 
 class RunnerHelper:

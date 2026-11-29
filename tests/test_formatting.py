@@ -1,7 +1,7 @@
 import logging
 import unittest
 
-from src.calculator import ScientificCalculator, Utils, DEFAULT_DIGIT_LIMIT
+from src import ScientificCalculator, Utils, DEFAULT_DIGIT_LIMIT
 from tests.data import UtilsData
 
 

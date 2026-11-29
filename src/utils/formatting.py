@@ -3,8 +3,8 @@
 import json
 import logging
 
-from src.calculator.core.scientific import ScientificCalculator
-from src.calculator.config import DEFAULT_DIGIT_LIMIT
+from src.core.scientific import ScientificCalculator
+from src.config import DEFAULT_DIGIT_LIMIT
 
 class ResultFormatter:
 

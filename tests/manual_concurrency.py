@@ -4,7 +4,7 @@ import threading
 import time
 from pathlib import Path
 
-from src.calculator import TaskRunnerApp, JobState 
+from src import TaskRunnerApp, JobState 
 import sys
 sys.setswitchinterval(1e-6)  
 TEST_DIR = Path("tmp/concurrency")

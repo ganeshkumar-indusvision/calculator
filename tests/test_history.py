@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.calculator import Calculation, History
+from src import Calculation, History
 
 
 class TestHistory(unittest.TestCase):

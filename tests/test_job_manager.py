@@ -5,7 +5,7 @@ import threading
 import unittest
 from pathlib import Path
 
-from src.calculator import Job, JobManager, JobNotFoundError, JobState, ScientificCalculator, Utils, History
+from src import Job, JobManager, JobNotFoundError, JobState, ScientificCalculator, Utils, History
 from tests.data import JobManagerData
 
 

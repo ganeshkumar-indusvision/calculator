@@ -4,8 +4,8 @@ import tempfile
 import io
 from contextlib import redirect_stdout
 from pathlib import Path
-from src.calculator import History
-from src.calculator import (
+from src import History
+from src import (
     ScientificCalculator,
     JobManager,
     Worker,

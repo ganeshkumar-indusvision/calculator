@@ -1,6 +1,6 @@
 """Job rendering views."""
 
-from src.calculator.jobs.jobhelper import JobState
+from src.jobs.jobhelper import JobState
 
 
 class JobViews:

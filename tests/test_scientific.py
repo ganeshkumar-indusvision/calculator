@@ -1,7 +1,7 @@
 import logging
 import unittest
 
-from src.calculator import ScientificCalculator
+from src import ScientificCalculator
 from tests.data import ScientificCalculatorData
 
 

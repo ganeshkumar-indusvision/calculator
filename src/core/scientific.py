@@ -3,7 +3,7 @@
 import sys
 from decimal import Decimal, localcontext
 
-from src.calculator.core.calculator import Calculator
+from src.core.calculator import Calculator
 
 if hasattr(sys, "set_int_max_str_digits"):
     sys.set_int_max_str_digits(0)

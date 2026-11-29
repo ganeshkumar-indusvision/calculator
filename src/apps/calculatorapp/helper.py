@@ -1,7 +1,7 @@
 """Calculator app non-overridden lifecycle, persistence, and command-loop helpers."""
 
-from src.calculator.core.models import Calculation
-from src.calculator.utils.logging_setup import configure_app_logger
+from src.core.models import Calculation
+from src.utils.logging_setup import configure_app_logger
 
 
 class Data:
@@ -15,7 +15,7 @@ class Data:
         Output: sets `self.logger`; returns None.
         """
         self.logger = configure_app_logger(
-            name="src.calculator.apps.calculator_app",
+            name="src.apps.calculator_app",
             log_file=self.log_file,
             instance=self,
         )
