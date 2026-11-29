@@ -1,6 +1,8 @@
 .PHONY: test test-calculator test-history test-app run run-worker lint clean
 
 PYTHON ?= python3
+PYTHONPYCACHEPREFIX ?= /tmp/pycache
+export PYTHONPYCACHEPREFIX
 
 # Run the complete test suite.
 test:

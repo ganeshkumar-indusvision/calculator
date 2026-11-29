@@ -11,7 +11,7 @@ from src.calculator.core.scientific import ScientificCalculator
 from src.calculator.config import NUM_WORKERS
 from src.calculator.utils.formatting import Utils
 from src.calculator.jobs.jobhelper import JobManager
-from src.calculator.jobs.jobhelper import Worker
+from src.calculator.worker import Worker
 
 class TaskRunnerApp(CalculatorApp, RunnerHelper, BatchSubmission):
     """The calculator app plus background job commands."""

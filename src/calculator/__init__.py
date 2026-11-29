@@ -17,4 +17,4 @@ from src.calculator.config import (
 from src.calculator.utils.formatting import ResultFormatter, Utils
 from src.calculator.jobs.jobhelper import InvalidJobError, JobNotFoundError
 from src.calculator.jobs.jobhelper import JobManager
-from src.calculator.jobs.jobhelper import Worker
+from src.calculator.worker import Worker
