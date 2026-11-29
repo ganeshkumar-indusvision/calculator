@@ -6,6 +6,8 @@ from tests.task_runner.data import UtilsData
 
 
 class TestUtils(unittest.TestCase):
+    """Verify Utils digit-limit handling and formatted result messages."""
+
     def setUp(self) -> None:
         self.calculator = ScientificCalculator()
         self.utils = Utils(self.calculator)

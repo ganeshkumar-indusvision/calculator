@@ -6,6 +6,7 @@ from tests.task_runner.data import ScientificCalculatorData
 
 
 class TestCalculator(unittest.TestCase):
+    """Verify ScientificCalculator operations, inherited math, and input error cases."""
 
     def setUp(self):
         self.calc = ScientificCalculator()

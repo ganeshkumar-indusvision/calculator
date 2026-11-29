@@ -2,6 +2,8 @@ from tests.calculator.data import TestCalculatorData
 
 
 class ScientificCalculatorData(TestCalculatorData):
+    """Extend base calculator test cases with scientific operation fixtures."""
+
     def __init__(self):
         super().__init__()
         self.input_output.update({

@@ -4,10 +4,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from src import History, JobManager, ScientificCalculator, TaskRunnerApp, Utils
+from src import History, JobManager, ScientificCalculator, ScaledCalculatorApp, Utils
 
 
-class _IsolatedTaskRunnerApp(TaskRunnerApp):
+class _IsolatedScaledCalculatorApp(ScaledCalculatorApp):
+    """Stub worker threads and disk persistence to isolate ScaledCalculatorApp command tests."""
+
     def _load_data(self) -> None: 
         pass
 
@@ -18,13 +20,15 @@ class _IsolatedTaskRunnerApp(TaskRunnerApp):
         pass
 
 
-class TestTaskRunnerApp(unittest.TestCase):
+class TestScaledCalculatorApp(unittest.TestCase):
+    """Verify ScaledCalculatorApp submit, batch, and result command handling."""
+
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
         self.test_dir = Path(self.temp_dir.name)
         self.logger = logging.getLogger("test")
         with patch.object(History, "load", return_value=None), patch("logging.Logger.info"):
-            self.app = _IsolatedTaskRunnerApp()
+            self.app = _IsolatedScaledCalculatorApp()
         self.app.history = History()
         self.app.manager = JobManager(
             self.app.calculator,

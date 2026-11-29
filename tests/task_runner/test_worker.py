@@ -9,6 +9,8 @@ from tests.task_runner.data import JobManagerData
 
 
 class TestWorker(unittest.TestCase):
+    """Verify Worker job execution, failure survival, and clean thread shutdown."""
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.data = JobManagerData()

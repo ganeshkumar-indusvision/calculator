@@ -3,7 +3,7 @@
 import argparse
 import os
 
-from src.apps import CalculatorApp, TaskRunnerApp
+from src.apps import CalculatorApp, ScaledCalculatorApp
 from src.config import (
     DATA_FILE,
     DEFAULT_DIGIT_LIMIT,
@@ -33,8 +33,8 @@ __all__ = [
     "LOG_FILE",
     "NUM_WORKERS",
     "ResultFormatter",
+    "ScaledCalculatorApp",
     "ScientificCalculator",
-    "TaskRunnerApp",
     "Utils",
     "Worker",
     "argparse",

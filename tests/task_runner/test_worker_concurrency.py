@@ -9,6 +9,8 @@ from tests.task_runner.data import JobManagerData
 
 
 class TestWorker(unittest.TestCase):
+    """Verify concurrent job submission and Worker execution thread safety."""
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.data = JobManagerData()

@@ -6,14 +6,14 @@ from src.apps.runnerhelper import (
     JobManager,
     NUM_WORKERS,
     RunnerAppBase,
-    RunnerHelper,
+    RunnerAppHandler,
     ScientificCalculator,
     Utils,
     Worker,
 )
 
 
-class TaskRunnerApp(CalculatorApp, RunnerAppBase):
+class ScaledCalculatorApp(CalculatorApp, RunnerAppBase):
     """The calculator app plus background job commands."""
 
     def __init__(self, data_file=None, log_file=None, jobs_file=None, num_workers: int | None = None) -> None:
@@ -27,7 +27,7 @@ class TaskRunnerApp(CalculatorApp, RunnerAppBase):
             raise ValueError(f"num_workers must be >= 1, got {num_workers}")
         self.utils = Utils(self.calculator)
         self.utils.memory = self.memory
-        RunnerHelper.__init__(self)
+        RunnerAppHandler.__init__(self)
 
         self._workers_started = False
         self.manager = JobManager(

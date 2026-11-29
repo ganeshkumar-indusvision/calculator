@@ -4,7 +4,7 @@ import threading
 import time
 from pathlib import Path
 
-from src import TaskRunnerApp, JobState 
+from src import ScaledCalculatorApp, JobState 
 import sys
 sys.setswitchinterval(1e-6)  
 TEST_DIR = Path("tmp/concurrency")
@@ -40,8 +40,8 @@ def wait_for_all_jobs(app, n_jobs, timeout=30):
 
 def run(use_lock: bool, n_jobs: int = 100):
     fresh_test_dir()
-    app = TaskRunnerApp(data_file=TEST_DIR / "calc.json", log_file=TEST_DIR / "calculator.log", jobs_file=TEST_DIR / "jobs.json")
-    # workers are already started by TaskRunnerApp.__init__ — don't stop them,
+    app = ScaledCalculatorApp(data_file=TEST_DIR / "calc.json", log_file=TEST_DIR / "calculator.log", jobs_file=TEST_DIR / "jobs.json")
+    # workers are already started by ScaledCalculatorApp.__init__ — don't stop them,
     # we need them running so jobs actually reach DONE/FAILED
 
     if not use_lock:

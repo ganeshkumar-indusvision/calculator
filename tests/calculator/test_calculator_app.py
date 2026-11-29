@@ -11,6 +11,7 @@ from tests.calculator.data import CalculatorAppData
 
 
 class TestCalculatorApp(unittest.TestCase):
+    """Verify interactive CalculatorApp CLI flows, memory state, and saved history."""
 
     def setUp(self):
         self.tmpdir = tempfile.TemporaryDirectory()

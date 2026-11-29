@@ -8,6 +8,7 @@ from tests.calculator.data import HistoryData
 
 
 class TestHistory(unittest.TestCase):
+    """Verify History entry tracking, statistics, clearing, and JSON persistence."""
 
     def setUp(self):
         cases = HistoryData()

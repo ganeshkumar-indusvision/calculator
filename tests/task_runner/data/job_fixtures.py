@@ -4,6 +4,8 @@ from pathlib import Path
 
 
 class JobManagerData:
+    """Create temporary jobs and history JSON fixtures for manager and worker tests."""
+
     def create_initial_files(self, directory: Path):
         directory.mkdir(parents=True, exist_ok=True)
 
@@ -73,6 +75,8 @@ class JobManagerData:
         return jobs_file, history_file
 
 class UtilsData:
+    """Provide digit-limit and formatting test vectors for Utils and ResultFormatter."""
+
     def __init__(self, digit_limit=50):
         at_limit = 10 ** (digit_limit - 1)
         over_limit = 10 ** digit_limit

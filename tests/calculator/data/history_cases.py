@@ -2,6 +2,8 @@ from src import Calculation
 
 
 class HistoryData:
+    """Provide sample Calculation objects and JSON payloads for History tests."""
+
     def __init__(self) -> None:
         add_4_5     = Calculation("add", (4, 5), 9)
         mul_9_3     = Calculation("mul", (9, 3), 27)

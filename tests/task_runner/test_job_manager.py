@@ -10,6 +10,8 @@ from tests.task_runner.data import JobManagerData
 
 
 class TestJobManager(unittest.TestCase):
+    """Verify JobManager submission, state transitions, history recording, and queries."""
+
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.data = JobManagerData()

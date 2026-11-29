@@ -6,6 +6,7 @@ from tests.calculator.data import TestCalculatorData
 
 
 class TestCalculator(unittest.TestCase):
+    """Verify core Calculator arithmetic operations, validation errors, and call arity."""
 
     def setUp(self):
         self.calc = Calculator()

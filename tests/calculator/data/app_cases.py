@@ -1,4 +1,6 @@
 class CalculatorAppData:
+    """Provide CLI interaction and persistence fixtures for CalculatorApp tests."""
+
     def __init__(self) -> None:
         self.output_cases: dict[str, str] = {
             "add 4 5": "9",

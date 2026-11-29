@@ -35,12 +35,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv=None) -> int:
-    """Dispatch: no flag -> CalculatorApp; --worker [N] -> TaskRunnerApp."""
+    """Dispatch: no flag -> CalculatorApp; --worker [N] -> ScaledCalculatorApp."""
     args = build_parser().parse_args(argv)
     if args.worker is None:
         from src.apps.calculator_app import CalculatorApp
         CalculatorApp().run()
     else:
-        from src.apps.runner_app import TaskRunnerApp
-        TaskRunnerApp(num_workers=args.worker).run()
+        from src.apps.runner_app import ScaledCalculatorApp
+        ScaledCalculatorApp(num_workers=args.worker).run()
     return 0

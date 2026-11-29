@@ -2,6 +2,8 @@ import math
 
 
 class TestCalculatorData:
+    """Provide parameterized valid, error, and invalid-call cases for Calculator tests."""
+
     def __init__(self):
         self.input_output: dict[str, list[tuple[float | int, float | None | int, float | int]]] = {
             "add": [
