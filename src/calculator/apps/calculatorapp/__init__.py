@@ -1,4 +1,6 @@
-"""Calculator app helpers."""
+"""Calculator app helpers and shared imports."""
+
+import readline
 
 from src.calculator.apps.calculatorapp.apphandler import (
     CalculatorAppHandler,
@@ -9,13 +11,31 @@ from src.calculator.apps.calculatorapp.helper import (
     Data,
     HistoryHelper,
 )
-from src.calculator.apps.calculatorapp.hooks import CalculatorHooks
+from src.calculator.config import DATA_FILE, LOG_FILE
+from src.calculator.core.calculator import Calculator
+from src.calculator.core.history import History
+
+
+class CalculatorAppBase(
+    AppRunner,
+    OperandParser,
+    CalculatorAppHandler,
+    HistoryHelper,
+    Data,
+):
+    """Combined flat mixin base for CalculatorApp."""
+
 
 __all__ = [
     "AppRunner",
+    "Calculator",
+    "CalculatorAppBase",
     "CalculatorAppHandler",
-    "CalculatorHooks",
+    "DATA_FILE",
     "Data",
+    "History",
     "HistoryHelper",
+    "LOG_FILE",
     "OperandParser",
+    "readline",
 ]
