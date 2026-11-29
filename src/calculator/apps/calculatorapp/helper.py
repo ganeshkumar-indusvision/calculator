@@ -50,7 +50,10 @@ class AppRunner:
     """Independent command processing and interactive loop."""
 
     def _process_command(self, tokens: tuple) -> None:
-        """Process a validated command."""
+        """Dispatch a validated command with its arguments.
+        Input: `tokens` split command tuple.
+        Output: runs handler or calculation and records result; returns None.
+        """
         op = tokens[0].lower()
         args = tokens[1:]
 
@@ -93,7 +96,10 @@ class AppRunner:
         self._record_result(op, converted, result)
 
     def run(self) -> None:
-        """Run the interactive input loop."""
+        """Run the interactive calculator command loop.
+        Input: none (reads stdin lines).
+        Output: loops until `running` is False or EOF/Ctrl+C; returns None.
+        """
         self.logger.info("Python Calculator — type 'help' for commands")
         try:
             while self.running:

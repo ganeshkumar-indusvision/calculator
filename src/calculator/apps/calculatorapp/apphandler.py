@@ -7,14 +7,20 @@ class OperandParser:
     """Parse and validate numeric operands."""
 
     def _validate_input(self, command: tuple) -> bool:
-        """Return True if the command exists, otherwise print an error and return False."""
+        """Check whether the command name is registered.
+        Input: `command` token tuple.
+        Output: True if valid, otherwise logs warning and returns False.
+        """
         if command[0].lower() not in self.command_info:
             self.logger.warning(f"Unknown command '{command[0]}'. Type 'help' to see options.")
             return False
         return True
 
     def _convert_one(self, arg: str) -> int | float:
-        """Convert one argument string to a number (or resolve 'last'). Raises ValueError."""
+        """Convert one argument string or resolve 'last'.
+        Input: `arg` operand string.
+        Output: parsed int or float; raises ValueError if invalid.
+        """
         if arg.lower() == "last":
             last = self.history.last_result()
             if last is None:
@@ -26,7 +32,10 @@ class OperandParser:
         return value
 
     def _convert_args(self, args: tuple) -> tuple | None:
-        """Convert argument strings to numbers; return None on error (after printing)."""
+        """Convert all operand strings to numbers.
+        Input: `args` tuple of operand strings.
+        Output: tuple of numbers, or None on error.
+        """
         try:
             return tuple(self._convert_one(arg) for arg in args)
         except ValueError as e:
@@ -34,7 +43,10 @@ class OperandParser:
             return None
 
     def _detect_numeric_type(self, text: str) -> int | float | None:
-        """Convert text to a finite int/float, or None if not a number."""
+        """Parse text into a finite int or float.
+        Input: `text` numeric string.
+        Output: int, float, or None if not a finite number.
+        """
         try:
             d = Decimal(text)
         except InvalidOperation:
@@ -52,6 +64,10 @@ class CalculatorAppHandler:
     Output: sets `self.command_info` and `self.app_handlers`; returns None.
     """
     def __init__(self) -> None:
+        """Populate default command metadata and handler mapping.
+        Input: none.
+        Output: sets `self.command_info` and `self.app_handlers`; returns None.
+        """
         self.command_info: dict[str, tuple[int, str, str]] = {
             "add": (2, "Add two numbers","\nExample: \n> add 1 3 \n> 4"),
             "sub": (2, "Subtract two numbers ","\nExample: \n> sub 5 2 \n> 3"),
@@ -111,8 +127,7 @@ class CalculatorAppHandler:
         self.logger.info("%s", self.history)
 
     def _print_stats(self) -> None:
-        """
-        Print count, min, max, and average of results.
+        """Print count, min, max, and average of results.
         Input: none.
         Output: logs the stats; returns None.
         """

@@ -1,11 +1,8 @@
 """Task runner app helpers and shared imports."""
 
 from src.calculator.apps.calculator_app import CalculatorApp
-from src.calculator.apps.runnerhelper.apphandler import (
-    BatchSubmission,
-    RunnerHelper,
-)
-from src.calculator.apps.runnerhelper.helper import RunnerAppHelper
+from src.calculator.apps.runnerhelper.apphandler import RunnerHelper
+from src.calculator.apps.runnerhelper.helper import BatchSubmission, RunnerAppHelper
 from src.calculator.config import NUM_WORKERS
 from src.calculator.core.calculator import Calculator
 from src.calculator.core.scientific import ScientificCalculator

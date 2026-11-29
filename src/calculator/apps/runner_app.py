@@ -17,6 +17,10 @@ class TaskRunnerApp(CalculatorApp, RunnerAppBase):
     """The calculator app plus background job commands."""
 
     def __init__(self, data_file=None, log_file=None, jobs_file=None, num_workers: int | None = None) -> None:
+        """Initialize task runner state, job manager, and workers.
+        Input: optional `data_file`, `log_file`, `jobs_file`, `num_workers`.
+        Output: sets manager/workers and loads jobs; returns None.
+        """
         super().__init__(data_file=data_file, log_file=log_file)
         num_workers = num_workers if num_workers is not None else NUM_WORKERS
         if num_workers < 1:
@@ -40,14 +44,26 @@ class TaskRunnerApp(CalculatorApp, RunnerAppBase):
         self._load_manager()
 
     def _make_calculator(self) -> Calculator:
+        """Create the scientific calculator instance.
+        Input: none.
+        Output: a ScientificCalculator instance.
+        """
         return ScientificCalculator()
 
     def _display_result(self,op, operands, result):
+        """Format and log one scientific or basic result.
+        Input: `op`, `operands`, `result`.
+        Output: logs formatted message; returns None.
+        """
         msg = self.utils.formate_msg(op,result)
         self.logger.debug(f"{op} {operands} {msg}")
         self.logger.info("%s", msg)
 
     def _exit(self) -> None:
+        """Stop workers, save jobs, and exit cleanly.
+        Input: none.
+        Output: joins workers, saves jobs, calls super()._exit(); returns None.
+        """
         self.manager.stop_event.set()
         if self._workers_started:
             running = sum(1 for w in self.workers if w.current_job is not None)
@@ -66,6 +82,10 @@ class TaskRunnerApp(CalculatorApp, RunnerAppBase):
         super()._exit()
 
     def handle_command(self, command: str) -> None:
+        """Route task commands locally and delegate others.
+        Input: `command` raw user input string.
+        Output: dispatches command and syncs memory; returns None.
+        """
         tokens = tuple(command.split())
 
         if tokens and tokens[0].lower() in self.task_handlers:
@@ -76,6 +96,10 @@ class TaskRunnerApp(CalculatorApp, RunnerAppBase):
         self.utils.memory = self.memory
 
     def __del__(self) -> None:
+        """Clear manager logger handlers on deletion.
+        Input: none.
+        Output: clears handlers and calls super().__del__(); returns None.
+        """
         if hasattr(self, "manager"):
             self.manager.logger.handlers.clear()
         super().__del__()

@@ -13,7 +13,10 @@ class CalculatorApp(CalculatorAppBase):
     """Reads commands from the user and prints results."""
 
     def __init__(self, data_file=None, log_file=None) -> None:
-        """Set up the calculator, history, memory, and command tables."""
+        """Initialize calculator state, history, and logger.
+        Input: `data_file`, `log_file` optional paths.
+        Output: sets app attributes and loads history; returns None.
+        """
         self.calculator = self._make_calculator()
         self.data_file = data_file if data_file is not None else DATA_FILE
         self.log_file = log_file if log_file is not None else LOG_FILE
@@ -40,7 +43,10 @@ class CalculatorApp(CalculatorAppBase):
         self.logger.info("%s", result)
 
     def handle_command(self, command: str) -> None:
-        """Parse and execute a single command."""
+        """Parse and execute a single command.
+        Input: `command` raw user input string.
+        Output: validates and dispatches command; returns None.
+        """
         if not command:
             self.app_handlers["help"]()
             return
@@ -64,7 +70,10 @@ class CalculatorApp(CalculatorAppBase):
         self.running = False
 
     def __del__(self):
-        """Clean up logger handlers to prevent file descriptor leaks."""
+        """Clean up logger handlers on deletion.
+        Input: none.
+        Output: closes and removes handlers; returns None.
+        """
         if hasattr(self, "logger"):
             for handler in self.logger.handlers[:]:
                 self.logger.removeHandler(handler)

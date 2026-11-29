@@ -1,6 +1,4 @@
-"""Runner command handlers and batch submission mixins."""
-
-from pathlib import Path
+"""Runner command handlers mixin."""
 
 from src.calculator.jobs.jobhelper import InvalidJobError, JobNotFoundError, JobState
 
@@ -8,6 +6,10 @@ from src.calculator.jobs.jobhelper import InvalidJobError, JobNotFoundError, Job
 class RunnerHelper:
     """Background-job command handlers."""
     def __init__(self) -> None:
+        """Register runner commands and handler mappings.
+        Input: none.
+        Output: updates `command_info`, `app_handlers`, sets `task_handlers`; returns None.
+        """
         self.command_info.update({
             "fact": (1, "Calculate factorial of n", "\nExample: \n> fact 5 \n> 120"),
             "primes": (1, "Count primes <= n and largest prime", "\nExample: \n> primes 10 \n> 4 primes, largest 7"),
@@ -29,6 +31,10 @@ class RunnerHelper:
         }
 
     def validate_request(self, op: str, *args: object) -> None:
+        """Check operation existence and argument count.
+        Input: `op` command name, `args` operands.
+        Output: None; raises ValueError if invalid.
+        """
         if op not in self.calculator.operations:
             raise ValueError(f"Unknown operation: {op}")
 
@@ -37,6 +43,10 @@ class RunnerHelper:
         if len(args) != expected:
             raise ValueError(f"{op} requires {expected} argument(s)")
     def _validate_submit(self, args: tuple, allow_last: bool = False) -> tuple[str, tuple]:
+        """Validate and convert arguments for a background job.
+        Input: `args` raw tokens, `allow_last` flag.
+        Output: `(op, converted_operands)` tuple; raises InvalidJobError.
+        """
         if not args:
             raise InvalidJobError("", "Usage: submit <operation> <arguments>")
 
@@ -81,6 +91,10 @@ class RunnerHelper:
 
         return op, converted
     def _handle_submit(self, args: tuple) -> int | None:
+        """Queue a single calculation job from user args.
+        Input: `args` operation and operand tokens.
+        Output: queued job id, or None on validation error.
+        """
         try:
             op, converted = self._validate_submit(args, allow_last=True)
         except (ValueError,InvalidJobError )as e:
@@ -96,6 +110,10 @@ class RunnerHelper:
             self.logger.info(f"Job {job_id} queued")
         return job_id
     def _handle_result(self, args: tuple) -> None:
+        """Log the status or formatted result of one job.
+        Input: `args` tuple containing job id.
+        Output: logs result, error, or state; returns None.
+        """
         if len(args) != 1:
             self.logger.warning("Usage: result <job_id>")
             return
@@ -119,56 +137,18 @@ class RunnerHelper:
         else:
             self.logger.info("%s", job.state.value.upper())
     def _show_jobs(self) -> None:
+        """Log all submitted jobs and their states.
+        Input: none.
+        Output: logs formatted job table; returns None.
+        """
         self.logger.info("%s", self.manager.show_jobs())
     def _show_workers(self) -> None:
+        """Log status of every worker thread.
+        Input: none.
+        Output: logs each worker's status; returns None.
+        """
         if not self._workers_started:
             self.logger.info("(workers not started — submit a job first)")
             return
         for worker in self.workers:
             self.logger.info(worker.status())
-
-
-class BatchSubmission:
-    """Submit batches of calculations from files."""
-    def _read_batch_file(self, path: Path) -> list[str] | None:
-        try:
-            return path.read_text(encoding="utf-8").splitlines()
-        except FileNotFoundError:
-            self.logger.warning(f"File not found: {path.name}")
-        except OSError as e:
-            self.logger.warning(f"Could not read {path.name}: {e}")
-        return None
-    def _handle_batch(self, args: tuple) -> None:
-        if len(args) != 1:
-            self.logger.warning("Usage: batch <filename>")
-            return
-
-        lines = self._read_batch_file(Path(args[0]))
-        if lines is None:
-            return
-
-        valid_jobs, invalid = [], []
-        for line_no, line in enumerate(lines, start=1):
-            parts = tuple(line.split())
-            if not parts or parts[0].startswith("#"):
-                continue
-            try:
-                valid_jobs.append(self._validate_submit(parts))
-            except (ValueError,InvalidJobError, TypeError) as e:
-                invalid.append((line_no, str(e)))
-
-        queued_ids = self.manager.batch_submit(valid_jobs)
-
-        if queued_ids:
-            rng = f"{queued_ids[0]}-{queued_ids[-1]}" if len(queued_ids) > 1 else str(queued_ids[0])
-            msg = f"Queued {len(queued_ids)} jobs ({rng})."
-        else:
-            msg = "Queued 0 jobs."
-
-        if invalid:
-            suffix = "line" if len(invalid) == 1 else "lines"
-            self.logger.warning(f"{msg} Skipped {len(invalid)} invalid {suffix}:")
-            for lno, err in invalid:
-                self.logger.warning(f"  line {lno}: {err}")
-        else:
-            self.logger.info(msg)
