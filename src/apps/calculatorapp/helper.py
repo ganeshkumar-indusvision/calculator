@@ -1,7 +1,7 @@
 """Calculator app non-overridden lifecycle, persistence, and command-loop helpers."""
 
 from src.history import Calculation
-from src.utils.logging_setup import configure_app_logger
+from src.utils import configure_app_logger
 
 
 class Data:

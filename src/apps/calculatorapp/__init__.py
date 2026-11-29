@@ -12,7 +12,7 @@ from src.apps.calculatorapp.helper import (
     HistoryHelper,
 )
 from src.config import DATA_FILE, LOG_FILE
-from src.core.calculator import Calculator
+from src.core import Calculator
 from src.history import History
 
 

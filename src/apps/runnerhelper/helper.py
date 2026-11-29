@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-from src.jobs.jobhelper import InvalidJobError
+from src.jobs import InvalidJobError
 
 
 class RunnerAppHelper:

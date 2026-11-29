@@ -4,10 +4,9 @@ from src.apps.calculator_app import CalculatorApp
 from src.apps.runnerhelper.apphandler import RunnerHelper
 from src.apps.runnerhelper.helper import BatchSubmission, RunnerAppHelper
 from src.config import NUM_WORKERS
-from src.core.calculator import Calculator
-from src.core.scientific import ScientificCalculator
-from src.jobs.jobhelper import JobManager
-from src.utils.formatting import Utils
+from src.core import Calculator, ScientificCalculator
+from src.jobs import JobManager
+from src.utils import Utils
 from src.worker import Worker
 
 

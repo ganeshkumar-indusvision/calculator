@@ -5,7 +5,7 @@ import threading
 from pathlib import Path
 
 from src.history.models import Calculation
-from src.utils.writer import AtomicWriter
+from src.utils import AtomicWriter
 
 class History:
     """Stores past calculations in order."""
