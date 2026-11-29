@@ -6,7 +6,10 @@ class Calculator:
     """Performs arithmetic operations."""
 
     def __init__(self) -> None:
-        """Set up the operation table mapping operation names to (arity, lambda)."""
+        """Set up operation and validation dispatch tables.
+        Input: none.
+        Output: sets `self.operations` and `self.validation`; returns None.
+        """
         self.operations = {
             "add": (2, lambda a, b: a + b),
             "sub": (2, lambda a, b: a - b),
@@ -25,19 +28,34 @@ class Calculator:
         }
         
     def _check_divisor(self,a:float,b=int|float) -> None:
+        """Ensure divisor is non-zero.
+        Input: dividend `a`, divisor `b`.
+        Output: None; raises ZeroDivisionError if `b == 0`.
+        """
         if b == 0 :
             raise ZeroDivisionError("Error: cannot divide by zero")
     def _check_sqrt(self, a:int|float) -> None:
+        """Ensure square-root operand is non-negative.
+        Input: number `a`.
+        Output: None; raises ValueError if `a < 0`.
+        """
         if a < 0:
             raise ValueError("Error: cannot take square root of a negative number")
     def _check_pow(self, a: int|float, b: int|float) -> None:
+        """Validate power base and exponent domain rules.
+        Input: base `a`, exponent `b`.
+        Output: None; raises ZeroDivisionError or ValueError if invalid.
+        """
         if a == 0 and b < 0:
             raise ZeroDivisionError("Error: cannot raise 0 to a negative power")
         if a < 0 and Decimal(str(b)) != Decimal(str(b)).to_integral_value():
             raise ValueError("Error: cannot raise a negative number to a fractional power")
         
     def _validate_input(self, *args: object) -> None:
-        """Validate an input request before running the operation."""
+        """Validate operation name, arity, and operand constraints.
+        Input: `args` tuple `(op, *operands)`.
+        Output: None; raises ValueError or ZeroDivisionError if invalid.
+        """
         if not args:
             raise ValueError("No operation given")
 
@@ -57,6 +75,10 @@ class Calculator:
             validator(*operands)
 
     def _validate_number(self, number: object, op: str) -> None:
+        """Reject non-numeric, bool, or non-finite values.
+        Input: `number` value, `op` operation name.
+        Output: None; raises ValueError if invalid.
+        """
         if not isinstance(number, (int, float, Decimal)) or isinstance(number, bool):
             raise ValueError(f"{number!r} is not a valid number")
         if not Decimal(str(number)).is_finite():
@@ -64,7 +86,10 @@ class Calculator:
     
     
     def _validate_output(self, op: str, *results: Decimal) -> int | float | tuple:
-        """Convert whole Decimals to int, otherwise return float."""
+        """Convert whole Decimals to int, else rounded float.
+        Input: `op` name, `results` Decimal values.
+        Output: int/float for single result, or tuple for multiple.
+        """
         converted = tuple(
             int(result) if result == result.to_integral_value()
             else round(float(result), 3)
@@ -74,7 +99,10 @@ class Calculator:
         return converted[0] if len(converted) == 1 else converted
 
     def calculate(self, *args: object) -> int | float:
-        """Validate the request, run the operation, and return a clean result."""
+        """Validate inputs, run the operation, and clean output.
+        Input: `args` tuple `(op, *operands)`.
+        Output: computed int, float, or tuple result.
+        """
         self._validate_input(*args)
         op = str(args[0])
         operands = [Decimal(str(v)) for v in args[1:] if v is not None]

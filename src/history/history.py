@@ -11,25 +11,37 @@ class History:
     """Stores past calculations in order."""
 
     def __init__(self) -> None:
-        """Start with an empty entry list."""
+        """Start with an empty entry list and reentrant lock.
+        Input: none.
+        Output: sets `_entries` and `_lock`; returns None.
+        """
         self._entries: list[Calculation] = []
         self._lock= threading.RLock()
 
     def add(self, calc: Calculation) -> None:
-        """Append a calculation to the history ensuring operands are an immutable tuple."""
+        """Append a calculation with immutable operand tuple.
+        Input: `calc` Calculation entry.
+        Output: appends to `_entries`; returns None.
+        """
         with self._lock:
             entry = Calculation(calc.op, tuple(calc.operands), calc.result)
             self._entries.append(entry)
 
     def last_result(self) -> int | float | None:
-        """Return the most recent result, or None if history is empty."""
+        """Return the most recent calculation result.
+        Input: none.
+        Output: latest result value, or None if empty.
+        """
         with self._lock:
             if not self._entries:
                 return None
             return self._entries[-1].result
 
     def stats(self) -> dict:
-        """Return count, min, max, and average of all results."""
+        """Compute summary statistics over all stored results.
+        Input: none.
+        Output: dict with `count`, `min`, `max`, and `average`.
+        """
         with self._lock:
             results = [entry.result for entry in self._entries]
             if not results:
@@ -42,7 +54,10 @@ class History:
             }
 
     def save(self, path: Path, memory: int | float | None) -> None:
-        """Save history and memory to a JSON file."""
+        """Write history and memory atomically to a JSON file.
+        Input: `path` target file, `memory` stored value.
+        Output: persists JSON to `path`; returns None.
+        """
         with self._lock:
             data = {
                 "memory": memory,
@@ -56,7 +71,10 @@ class History:
             AtomicWriter().write_json(path, data)
 
     def load(self, path: Path, on_warning: object = None) -> int | float | None:
-        """Load history from a JSON file and return the saved memory value."""
+        """Load history and memory from JSON, quarantining bad files.
+        Input: `path` JSON file, `on_warning` optional callback.
+        Output: saved memory value, or None if missing/invalid.
+        """
         with self._lock:
             if not path.exists():
                 return None
@@ -85,17 +103,26 @@ class History:
             self._entries = entries
             return memory
     def clear(self) -> None:
-        """Remove all entries from history."""
+        """Remove all stored entries from history.
+        Input: none.
+        Output: resets `_entries` to empty list; returns None.
+        """
         with self._lock:
             self._entries = []
 
     def __len__(self) -> int:
-        """Return the number of entries."""
+        """Return total count of stored calculations.
+        Input: none.
+        Output: integer entry count.
+        """
         with self._lock:
             return len(self._entries)
 
     def __str__(self) -> str:
-        """Return a numbered, multi-line view of the history."""
+        """Format all history entries as numbered lines.
+        Input: none.
+        Output: multi-line string or 'No calculations yet'.
+        """
         with self._lock:
             if not self._entries:
                 return "No calculations yet"

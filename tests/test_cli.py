@@ -1,6 +1,6 @@
 import unittest
 
-from src.cli import build_parser, default_worker_count
+from src.launcher import build_parser, default_worker_count
 
 
 class TestCli(unittest.TestCase):
@@ -28,7 +28,7 @@ class TestMain(unittest.TestCase):
     def test_main_no_flag_runs_calculator_app(self):
         from unittest.mock import patch
         with patch("src.apps.calculator_app.CalculatorApp") as app:
-            from src.cli import main
+            from src.launcher import main
             main([])
             app.assert_called_once_with()
             app.return_value.run.assert_called_once_with()
@@ -36,7 +36,7 @@ class TestMain(unittest.TestCase):
     def test_main_worker_runs_task_runner_app(self):
         from unittest.mock import patch
         with patch("src.apps.runner_app.TaskRunnerApp") as app:
-            from src.cli import main
+            from src.launcher import main
             main(["--worker", "2"])
             app.assert_called_once_with(num_workers=2)
             app.return_value.run.assert_called_once_with()

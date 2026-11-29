@@ -6,6 +6,10 @@ import logging
 class JsonFormatter(logging.Formatter):
     """Formats log records as JSON strings for the file."""
     def format(self, record: logging.LogRecord) -> str:
+        """Serialize a log record into a JSON line.
+        Input: `record` logging.LogRecord instance.
+        Output: JSON string with timestamp, level, name, and message.
+        """
         return json.dumps({
             "timestamp": self.formatTime(record, "%Y-%m-%d %H:%M:%S"),
             "level": record.levelname,
@@ -15,6 +19,10 @@ class JsonFormatter(logging.Formatter):
 
 
 def configure_app_logger(name: str, log_file, *, instance, level=logging.INFO, encoding="utf-8") -> logging.Logger:
+    """Create console and JSON file logger for an app instance.
+    Input: `name`, `log_file`, `instance`, optional `level` and `encoding`.
+    Output: configured logging.Logger instance.
+    """
     logger = logging.getLogger(f"{name}.{id(instance)}")
     logger.setLevel(level)
     console_handler = logging.StreamHandler()
@@ -31,6 +39,10 @@ def configure_app_logger(name: str, log_file, *, instance, level=logging.INFO, e
 
 
 def configure_worker_logger(logger: logging.Logger, *, child="worker", level=logging.DEBUG) -> logging.Logger:
+    """Create non-propagating child logger sharing app file handlers.
+    Input: parent `logger`, optional `child` name and `level`.
+    Output: configured worker child logging.Logger instance.
+    """
     worker_logger = logger.getChild(child)
     worker_logger.setLevel(level)
     worker_logger.propagate = False

@@ -1,7 +1,6 @@
 """Command-line interface."""
 
-import argparse
-import os
+from src import argparse, os
 
 
 def default_worker_count() -> int:

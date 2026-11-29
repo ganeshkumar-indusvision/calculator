@@ -9,9 +9,17 @@ from src.config import DEFAULT_DIGIT_LIMIT
 class ResultFormatter:
 
     def __init__(self,calculator: ScientificCalculator):
+        """Store calculator reference and initialize memory field.
+        Input: `calculator` ScientificCalculator instance.
+        Output: sets `self.calculator` and `self.memory`; returns None.
+        """
         self.calculator = calculator
         self.memory = None
     def check_digit(self, value: int ) -> tuple[int, bool]:
+        """Check if an integer exceeds the display digit limit.
+        Input: integer `value`.
+        Output: `(digit_count, True)` if over limit, else `(value, False)`.
+        """
         if isinstance(value, int) and not isinstance(value, bool):
             length = len(str(value))
             if length > DEFAULT_DIGIT_LIMIT:
@@ -19,9 +27,17 @@ class ResultFormatter:
         return value, False
 
     def add_digit_words(self, msg):
+        """Append the word 'digits' to a count string.
+        Input: `msg` string value.
+        Output: formatted string ending with ' digits'.
+        """
         return msg + " digits" 
 
     def formate_msg(self, op: str, result) -> str:
+        """Format a calculation result for user display.
+        Input: `op` command name, `result` value or tuple.
+        Output: human-readable result string.
+        """
         if op not in self.calculator.scientific_operations:
             return str(result)
 

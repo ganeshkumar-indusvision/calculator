@@ -12,6 +12,10 @@ class ScientificCalculator(Calculator):
     """Calculator with slow operations that suit background jobs."""
 
     def __init__(self) -> None:
+        """Register scientific operations and their validators.
+        Input: none.
+        Output: updates `operations`, `validation`, `scientific_operations`; returns None.
+        """
         super().__init__()
         # removed Decimal becuase very low performance (Not good for long heavy computation)
         # getcontext().prec = 1_000_000
@@ -26,12 +30,20 @@ class ScientificCalculator(Calculator):
         })
         
     def _check_fact(self, n: int) -> None:
+        """Validate factorial operand bounds.
+        Input: integer `n`.
+        Output: None; raises ValueError if `n < 0` or `n > 200000`.
+        """
         if n < 0:
             raise ValueError("fact requires a non-negative number")
         if n > 200000:
             raise ValueError("fact is limited to n ≤ 200000")
     
     def factorial(self, num: int) -> Decimal:
+        """Compute factorial of a non-negative integer.
+        Input: integer `num`.
+        Output: `num!` as a Decimal.
+        """
         with localcontext(prec=1_000_000):
             fact = Decimal(str(1))
             value = Decimal(str(2))
@@ -43,13 +55,25 @@ class ScientificCalculator(Calculator):
             return fact
 
     def _check_primes(self, n: int) -> None:
+        """Validate prime-counting lower bound.
+        Input: integer `n`.
+        Output: None; raises ValueError if `n < 2`.
+        """
         if n < 2:
             raise ValueError("primes requires a non-negative number and should be greater than 2")
     def _check_fib(self, n: int) -> None:
+        """Validate Fibonacci operand bound.
+        Input: integer `n`.
+        Output: None; raises ValueError if `n < 0`.
+        """
         if n < 0:
             raise ValueError("fib requires a non-negative number")
 
     def fibonacci(self, num: int) -> Decimal:
+        """Compute the nth Fibonacci number.
+        Input: integer `num`.
+        Output: nth Fibonacci value as a Decimal.
+        """
         with localcontext(prec=1_000_000):
             num = int(num)
             result = Decimal(str(0))
@@ -62,6 +86,10 @@ class ScientificCalculator(Calculator):
 
 
     def count_primes(self, num: Decimal) -> tuple[Decimal, Decimal]:  # (count, largest)
+        """Count primes <= num and find the largest prime.
+        Input: numeric limit `num`.
+        Output: `(count, largest)` tuple of Decimals.
+        """
         with localcontext(prec=1_000_000):
             num = int(num)
             prime = [True] * int(num+1)
@@ -83,6 +111,10 @@ class ScientificCalculator(Calculator):
         # return length,last
 
     def _validate_output(self, op: str, *results: Decimal):
+        """Convert scientific Decimal outputs to ints, or delegate.
+        Input: `op` name, `results` Decimals.
+        Output: int, `(count, largest)` int tuple, or super()._validate_output result.
+        """
         if op in self.scientific_operations:
             if op == "primes":
                 results = results[0]
@@ -93,6 +125,10 @@ class ScientificCalculator(Calculator):
         return super()._validate_output(op, *results)
 
     def _validate_number(self, number: object, op: str) -> None:
+        """Enforce strict integer input for `fact` and `fib`.
+        Input: `number` value, `op` operation name.
+        Output: None; raises ValueError if invalid.
+        """
         if op in {"fact", "fib"}:
             if not isinstance(number, int) or isinstance(number, bool):
                 raise ValueError(f"{number!r} is not a valid integer")

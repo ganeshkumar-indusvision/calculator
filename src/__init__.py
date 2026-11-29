@@ -1,5 +1,8 @@
 """Public re-exports for the src package."""
 
+import argparse
+import os
+
 from src.apps import CalculatorApp, TaskRunnerApp
 from src.config import (
     DATA_FILE,
@@ -34,4 +37,6 @@ __all__ = [
     "TaskRunnerApp",
     "Utils",
     "Worker",
+    "argparse",
+    "os",
 ]
