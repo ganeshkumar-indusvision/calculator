@@ -16,11 +16,11 @@ from src.utils.logging_setup import (
     configure_app_logger,
     configure_worker_logger,
 )
-from src.utils.writer import AtomicWriter
+from src.utils.writer import JsonFileWriter
 
 __all__ = [
     "DEFAULT_DIGIT_LIMIT",
-    "AtomicWriter",
+    "JsonFileWriter",
     "JsonFormatter",
     "Path",
     "ResultFormatter",

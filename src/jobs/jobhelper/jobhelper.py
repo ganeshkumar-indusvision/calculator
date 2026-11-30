@@ -1,22 +1,26 @@
 """Job manager helpers: submission, persistence, state transitions, and queries."""
 
-import json
-import logging
-import os
-import time
-from pathlib import Path
-
-from src.history import Calculation
-from src.jobs.jobhelper.errors import JobNotFoundError
-from src.jobs.jobhelper.models import Job, JobState
-from src.utils import configure_worker_logger
+from src.jobs.jobhelper import (
+    Calculation,
+    Job,
+    JobNotFoundError,
+    JobState,
+    Path,
+    configure_worker_logger,
+    json,
+    logging,
+    os,
+    time,
+)
 
 
 class JobHelper:
     """Provide job operations used by JobManager."""
 
     def batch_submit(self, jobs: list[tuple[str, tuple]]) -> list[int]:
-        """Add multiple jobs to the queue and save once."""
+        """Add multiple jobs to the queue and save once.
+        Input: `jobs` pairs. Output: their ids.
+        """
         if not jobs:
             return []
         with self.lock:
@@ -25,10 +29,15 @@ class JobHelper:
         return job_ids
 
     def _init_file_logger(self, logger: logging.Logger) -> logging.Logger:
+        """Configure the worker file logger.
+        Input: `logger`. Output: the worker logger.
+        """
         return configure_worker_logger(logger)
 
     def submit(self, command: str, operands: tuple) -> int:
-        """Add a job in the queue and return it's id."""
+        """Queue one job and save it.
+        Input: `command`, `operands`. Output: the job id.
+        """
         # Here, lock needed because there is Read and write operation
         with self.lock:
             job = self._enqueue(command, operands)
@@ -37,6 +46,9 @@ class JobHelper:
         return job.id
 
     def _enqueue(self, command: str, operands: tuple) -> Job:
+        """Create and queue a job with the next id.
+        Input: `command`, `operands`. Output: the stored Job.
+        """
         job_id = self._next_id
         self._next_id += 1
         job = Job(id=job_id, command=command, operands=tuple(operands))
@@ -45,12 +57,18 @@ class JobHelper:
         return job
 
     def get(self, job_id: int) -> Job:
+        """Return a job by id.
+        Input: `job_id`. Output: the Job, or JobNotFoundError.
+        """
         with self.lock:
             if job_id not in self.jobs:
                 raise JobNotFoundError(job_id=job_id)
             return self.jobs[job_id]
 
     def record_calculation(self, op: str, operands: tuple, result: object, data_file: Path | None = None, memory: object = None) -> None:
+        """Record a finished calculation and persist history.
+        Input: `op`, `operands`, `result`, optional `data_file` / `memory`. Output: None.
+        """
         with self.lock:
             value = result[0] if op == "primes" else result
             value, _ = self.utils.check_digit(value)
@@ -65,6 +83,9 @@ class JobHelper:
                     self.logger.warning(f"Could not save history: {e}")
 
     def finish(self, job_id: int, result: object) -> None:
+        """Mark a job done and record its result.
+        Input: `job_id`, `result`. Output: None.
+        """
         with self.lock:
             if job_id not in self.jobs:
                 return
@@ -78,6 +99,9 @@ class JobHelper:
         self.logger.info(f"Job {job_id} Finished ({job.command} {job.operands} = {formatted})")
 
     def fail(self, job_id: int, error: str) -> None:
+        """Mark a job failed with an error message.
+        Input: `job_id`, `error`. Output: None.
+        """
         with self.lock:
             if job_id not in self.jobs:
                 return
@@ -89,6 +113,9 @@ class JobHelper:
         self.logger.error(f"Job {job_id} Failed ({job.command} {job.operands} Error = {error})")
 
     def save(self) -> None:
+        """Persist all jobs to the jobs file.
+        Input: none. Output: None.
+        """
         # Currenty this i feel need iteration we can improve this problem.
         with self.lock:
             data = {str(job_id): {
@@ -109,6 +136,9 @@ class JobHelper:
                 self.logger.warning(f"Could not save jobs: {e}")
 
     def mark_running(self, job_id: int) -> Job | None:
+        """Mark a queued job as running.
+        Input: `job_id`. Output: the Job, or None if stopping or unknown.
+        """
         with self.lock:
             if self.stop_event.is_set() or job_id not in self.jobs:
                 return None
@@ -120,7 +150,9 @@ class JobHelper:
         return job
 
     def load(self) -> int:
-        """Load jobs from the file and mark unfinished ones as interrupted."""
+        """Load jobs from disk and mark unfinished ones interrupted.
+        Input: none. Output: the number loaded.
+        """
         if not self.jobs_file.exists():
             return 0
         try:

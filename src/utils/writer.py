@@ -3,7 +3,12 @@
 from src.utils import Path, json, os, threading
 
 
-class AtomicWriter:
+class JsonFileWriter:
+    """Persist JSON data to files by atomic replacement.
+    Input: `encoding` passed to `__init__` for text writes.
+    Output: `write_json()` replaces the target file safely.
+    """
+
     def __init__(self, encoding: str = "utf-8") -> None:
         """Set text encoding used for atomic writes.
         Input: `encoding` string codec name.

@@ -5,7 +5,7 @@ import threading
 from pathlib import Path
 
 from src.history.models import Calculation
-from src.utils import AtomicWriter
+from src.utils import JsonFileWriter
 
 
 class History:
@@ -18,7 +18,7 @@ class History:
         """
         self._entries: list[Calculation] = []
         self._lock= threading.RLock()
-        self._writer = AtomicWriter()
+        self._writer = JsonFileWriter()
 
     def add(self, calc: Calculation) -> None:
         """Append a calculation with immutable operand tuple.

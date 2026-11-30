@@ -7,6 +7,10 @@ class JobViews:
     """Render job listings."""
 
     def show_jobs(self) -> str:
+        """Render all jobs as a text table.
+        Input: none.
+        Output: formatted job listing, or "No jobs yet".
+        """
         with self.lock:
             snapshot = {
                 job_id: {

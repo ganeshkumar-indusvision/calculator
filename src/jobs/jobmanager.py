@@ -2,10 +2,11 @@
 
 from src.jobs.jobhelper import (
     JOBS_FILE,
-    AtomicWriter,
     History,
     Job,
-    JobManagerBase,
+    JobHelper,
+    JobViews,
+    JsonFileWriter,
     Path,
     ScientificCalculator,
     Utils,
@@ -15,10 +16,14 @@ from src.jobs.jobhelper import (
 )
 
 
-class JobManager(JobManagerBase):
+class JobManager(JobHelper, JobViews):
     """Manage queued calculation jobs and their persisted state."""
 
     def __init__(self, calculator: ScientificCalculator, history: History, utils: Utils, logger: logging.Logger, jobs_file: Path | None = None, data_file: Path | None = None) -> None:
+        """Set up job state, manager logger, and atomic writer.
+        Input: `calculator`, `history`, `utils`, `logger`, optional `jobs_file` / `data_file`.
+        Output: initializes manager attributes; returns None.
+        """
         self.calculator = calculator
         self.history = history
         self.jobs: dict[int, Job] = {}
@@ -31,4 +36,4 @@ class JobManager(JobManagerBase):
         self.logger = self._init_file_logger(logger)
         self.info_logger = logger
         self.data_file = data_file
-        self.atomic_writer = AtomicWriter()
+        self.atomic_writer = JsonFileWriter()

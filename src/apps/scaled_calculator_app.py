@@ -1,13 +1,9 @@
 """Task runner application."""
 
 from src.apps.runnerhelper import (
-    NUM_WORKERS,
     Calculator,
     JobHandler,
-    JobManager,
     ScientificCalculator,
-    Utils,
-    Worker,
 )
 
 
@@ -15,30 +11,12 @@ class ScaledCalculatorApp(JobHandler):
     """The calculator app plus background job commands."""
 
     def __init__(self, data_file=None, log_file=None, jobs_file=None, num_workers: int | None = None) -> None:
-        """Initialize task runner state, job manager, and workers.
+        """Forward app options down the runner chain.
         Input: optional `data_file`, `log_file`, `jobs_file`, `num_workers`.
-        Output: sets manager/workers and loads jobs; returns None.
+        Output: initializes the chain; returns None.
         """
-        super().__init__(data_file=data_file, log_file=log_file)
-        num_workers = num_workers if num_workers is not None else NUM_WORKERS
-        if num_workers < 1:
-            raise ValueError(f"num_workers must be >= 1, got {num_workers}")
-        self.utils = Utils(self.calculator)
-        self.utils.memory = self.memory
-
-        self._workers_started = False
-        self.manager = JobManager(
-                        self.calculator,
-                        self.history,
-                        self.utils,
-                        logger=self.logger,
-                        data_file=self.data_file,
-                        jobs_file=jobs_file,
-                    )
-
-        self.workers = [Worker(f"worker-{i}", self.manager) for i in range(1, num_workers + 1)]
-        self.start_worker()
-        self._load_manager()
+        super().__init__(data_file=data_file, log_file=log_file,
+                         jobs_file=jobs_file, num_workers=num_workers)
 
     def _make_calculator(self) -> Calculator:
         """Create the scientific calculator instance.

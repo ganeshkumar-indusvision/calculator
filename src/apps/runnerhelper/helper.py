@@ -1,10 +1,42 @@
-"""Small helper methods for runner startup, dispatch, and batch file reads."""
+"""Runner runtime state and helper methods."""
 
-from src.apps.runnerhelper import Path, RunnerAppHandler
+from src.apps.runnerhelper import (
+    NUM_WORKERS,
+    JobManager,
+    Path,
+    RunnerAppHandler,
+    Utils,
+    Worker,
+)
 
 
 class RunnerAppHelper(RunnerAppHandler):
-    """Small lifecycle, dispatch, and file-reading helpers for ScaledCalculatorApp."""
+    """Own runner runtime state, lifecycle, dispatch, and file-reading helpers."""
+
+    def __init__(self, jobs_file=None, num_workers: int | None = None, **kwargs) -> None:
+        """Set up runner state after the calculator chain is initialized.
+        Input: optional `jobs_file`, `num_workers`; `kwargs` passed up the chain.
+        Output: creates utils, manager, and workers; starts workers and loads jobs.
+        """
+        super().__init__(**kwargs)
+        num_workers = NUM_WORKERS if num_workers is None else num_workers
+        if num_workers < 1:
+            raise ValueError(f"num_workers must be >= 1, got {num_workers}")
+        self.utils = Utils(self.calculator)
+        self.utils.memory = self.memory
+
+        self._workers_started = False
+        self.manager = JobManager(
+            self.calculator,
+            self.history,
+            self.utils,
+            logger=self.logger,
+            data_file=self.data_file,
+            jobs_file=jobs_file,
+        )
+        self.workers = [Worker(f"worker-{i}", self.manager) for i in range(1, num_workers + 1)]
+        self.start_worker()
+        self._load_manager()
 
     def _load_manager(self) -> None:
         """Load saved jobs from disk into manager.
