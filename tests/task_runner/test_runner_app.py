@@ -1,10 +1,13 @@
-import logging
-import tempfile
-import unittest
-from pathlib import Path
-from unittest.mock import patch
-
-from src import History, JobManager, ScientificCalculator, ScaledCalculatorApp, Utils
+from tests.task_runner import (
+    History,
+    JobManager,
+    Path,
+    ScaledCalculatorApp,
+    logging,
+    patch,
+    tempfile,
+    unittest,
+)
 
 
 class _IsolatedScaledCalculatorApp(ScaledCalculatorApp):

@@ -1,12 +1,18 @@
-import json
-import logging
-import tempfile
-import threading
-import unittest
-from pathlib import Path
-
-from src import Job, JobManager, JobNotFoundError, JobState, ScientificCalculator, Utils, History
-from tests.task_runner.data import JobManagerData
+from tests.task_runner import (
+    History,
+    Job,
+    JobManager,
+    JobManagerData,
+    JobNotFoundError,
+    JobState,
+    Path,
+    ScientificCalculator,
+    Utils,
+    logging,
+    tempfile,
+    threading,
+    unittest,
+)
 
 
 class TestJobManager(unittest.TestCase):

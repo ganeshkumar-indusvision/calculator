@@ -1,11 +1,14 @@
 # test_concurrency.py
-import shutil
-import threading
-import time
-from pathlib import Path
+from tests import (
+    JobState,
+    Path,
+    ScaledCalculatorApp,
+    shutil,
+    sys,
+    threading,
+    time,
+)
 
-from src import ScaledCalculatorApp, JobState 
-import sys
 sys.setswitchinterval(1e-6)  
 TEST_DIR = Path("tmp/concurrency")
 
@@ -73,7 +76,6 @@ def run(use_lock: bool, n_jobs: int = 100):
 
 
 if __name__ == "__main__":
-    import sys
     use_lock = "--nolock" not in sys.argv
     print(f"=== running {'WITH' if use_lock else 'WITHOUT'} lock ===")
     for i in range(1, 11):

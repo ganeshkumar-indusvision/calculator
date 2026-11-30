@@ -1,13 +1,12 @@
-import unittest
-import math
-import logging
-from pathlib import Path
-import tempfile
-import json
-
-import src as calculator
-from src import Calculator, History, Calculation, CalculatorApp
-from tests.calculator.data import CalculatorAppData
+from tests.calculator import (
+    CalculatorApp,
+    CalculatorAppData,
+    Path,
+    json,
+    logging,
+    tempfile,
+    unittest,
+)
 
 
 class TestCalculatorApp(unittest.TestCase):

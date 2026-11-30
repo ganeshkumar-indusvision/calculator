@@ -1,8 +1,11 @@
-import logging
-import unittest
-
-from src import ScientificCalculator, Utils, DEFAULT_DIGIT_LIMIT
-from tests.task_runner.data import UtilsData
+from tests.task_runner import (
+    DEFAULT_DIGIT_LIMIT,
+    ScientificCalculator,
+    Utils,
+    UtilsData,
+    logging,
+    unittest,
+)
 
 
 class TestUtils(unittest.TestCase):

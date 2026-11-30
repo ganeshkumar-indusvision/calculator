@@ -1,8 +1,9 @@
-import logging
-import unittest
-
-from src import ScientificCalculator
-from tests.task_runner.data import ScientificCalculatorData
+from tests.task_runner import (
+    ScientificCalculator,
+    ScientificCalculatorData,
+    logging,
+    unittest,
+)
 
 
 class TestCalculator(unittest.TestCase):

@@ -1,10 +1,11 @@
-import json
-import tempfile
-import unittest
-from pathlib import Path
-
-from src import Calculation, History
-from tests.calculator.data import HistoryData
+from tests.calculator import (
+    Calculation,
+    History,
+    HistoryData,
+    Path,
+    tempfile,
+    unittest,
+)
 
 
 class TestHistory(unittest.TestCase):
@@ -58,17 +59,19 @@ class TestHistory(unittest.TestCase):
 
     def test_save_load_roundtrip(self):
         for entries, memory in self.save_load_cases:
-            with self.subTest(entries=entries, memory=memory):
-                with tempfile.TemporaryDirectory() as tmp:
-                    path = Path(tmp) / self.data_file_name
-                    h = self._build(entries)
-                    h.save(path, memory)
-                    h2 = History()
-                    loaded_mem = h2.load(path)
-                    self.assertEqual(loaded_mem, memory)
-                    self.assertEqual(str(h2), str(h))
-                    for entry in h2._entries:
-                        self.assertIsInstance(entry.operands, tuple)
+            with (
+                self.subTest(entries=entries, memory=memory),
+                tempfile.TemporaryDirectory() as tmp,
+            ):
+                path = Path(tmp) / self.data_file_name
+                h = self._build(entries)
+                h.save(path, memory)
+                h2 = History()
+                loaded_mem = h2.load(path)
+                self.assertEqual(loaded_mem, memory)
+                self.assertEqual(str(h2), str(h))
+                for entry in h2._entries:
+                    self.assertIsInstance(entry.operands, tuple)
 
     def test_load_missing_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -79,12 +82,14 @@ class TestHistory(unittest.TestCase):
 
     def test_load_bad_json(self):
         for bad_content in self.bad_json_cases:
-            with self.subTest(bad=bad_content):
-                with tempfile.TemporaryDirectory() as tmp:
-                    path = Path(tmp) / self.data_file_name
-                    path.write_text(bad_content, encoding="utf-8")
-                    h = History()
-                    self.assertIsNone(h.load(path))
-                    self.assertEqual(len(h), 0)
-                    self.assertTrue(path.with_name(path.name + ".bak").exists())
-                    self.assertFalse(path.exists())
+            with (
+                self.subTest(bad=bad_content),
+                tempfile.TemporaryDirectory() as tmp,
+            ):
+                path = Path(tmp) / self.data_file_name
+                path.write_text(bad_content, encoding="utf-8")
+                h = History()
+                self.assertIsNone(h.load(path))
+                self.assertEqual(len(h), 0)
+                self.assertTrue(path.with_name(path.name + ".bak").exists())
+                self.assertFalse(path.exists())

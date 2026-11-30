@@ -1,11 +1,17 @@
-import logging
-import tempfile
-import threading
-import unittest
-from pathlib import Path
-
-from src import JobManager, ScientificCalculator, Utils, JobState, Worker, History
-from tests.task_runner.data import JobManagerData
+from tests.task_runner import (
+    History,
+    JobManager,
+    JobManagerData,
+    JobState,
+    Path,
+    ScientificCalculator,
+    Utils,
+    Worker,
+    logging,
+    tempfile,
+    threading,
+    unittest,
+)
 
 
 class TestWorker(unittest.TestCase):

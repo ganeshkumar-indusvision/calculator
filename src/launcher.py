@@ -1,6 +1,6 @@
 """Command-line interface."""
 
-from src import argparse, os
+from src import CalculatorApp, ScaledCalculatorApp, argparse, os
 
 
 def default_worker_count() -> int:
@@ -38,9 +38,7 @@ def main(argv=None) -> int:
     """Dispatch: no flag -> CalculatorApp; --worker [N] -> ScaledCalculatorApp."""
     args = build_parser().parse_args(argv)
     if args.worker is None:
-        from src.apps.calculator_app import CalculatorApp
         CalculatorApp().run()
     else:
-        from src.apps.runner_app import ScaledCalculatorApp
         ScaledCalculatorApp(num_workers=args.worker).run()
     return 0

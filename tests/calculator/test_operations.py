@@ -1,8 +1,4 @@
-import unittest
-import math
-
-from src import Calculator
-from tests.calculator.data import TestCalculatorData
+from tests.calculator import Calculator, TestCalculatorData, unittest
 
 
 class TestCalculator(unittest.TestCase):
@@ -38,6 +34,5 @@ class TestCalculator(unittest.TestCase):
 
     def test_bad_calls(self):
         for args, exc in self.bad_call_cases:
-            with self.subTest(args=args):
-                with self.assertRaises(exc):
-                    self.calc.calculate(*args)
+            with self.subTest(args=args), self.assertRaises(exc):
+                self.calc.calculate(*args)

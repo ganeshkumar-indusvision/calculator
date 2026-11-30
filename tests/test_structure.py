@@ -1,7 +1,6 @@
 """Structural checks: 200-line rule, no root shims, import surface."""
 
-import unittest
-from pathlib import Path
+from tests import Path, src, unittest
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -30,9 +29,8 @@ class TestStructure(unittest.TestCase):
         self.assertEqual(list(REPO.glob("test_*.py")), [])
 
     def test_import_surface_exists(self):
-        import src as calc
         for name in PUBLIC_NAMES:
-            self.assertTrue(hasattr(calc, name), name)
+            self.assertTrue(hasattr(src, name), name)
 
 
 if __name__ == "__main__":
