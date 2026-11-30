@@ -1,9 +1,9 @@
 """Small helper methods for runner startup, dispatch, and batch file reads."""
 
-from pathlib import Path
+from src.apps.runnerhelper import Path, RunnerAppHandler
 
 
-class RunnerAppHelper:
+class RunnerAppHelper(RunnerAppHandler):
     """Small lifecycle, dispatch, and file-reading helpers for ScaledCalculatorApp."""
 
     def _load_manager(self) -> None:

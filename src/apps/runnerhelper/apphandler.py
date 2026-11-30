@@ -1,14 +1,17 @@
 """Runner command registration and status handlers."""
 
+from src.apps.runnerhelper import CalculatorApp
 
-class RunnerAppHandler:
-    """Register runner commands and inspect worker status."""
 
-    def __init__(self) -> None:
+class RunnerAppHandler(CalculatorApp):
+    """Register runner commands and status handlers."""
+
+    def __init__(self, **kwargs) -> None:
         """Register runner command metadata.
-        Input: none.
-        Output: updates `command_info`, then delegates handler registration; returns None.
+        Input: `data_file` / `log_file` passed through to the calculator chain.
+        Output: updates `command_info`; returns None.
         """
+        super().__init__(**kwargs)
         self.command_info.update({
             "fact": (1, "Calculate factorial of n", "\nExample: \n> fact 5 \n> 120"),
             "primes": (1, "Count primes <= n and largest prime", "\nExample: \n> primes 10 \n> 4 primes, largest 7"),
@@ -19,7 +22,6 @@ class RunnerAppHandler:
             "result": (1, "Show the result of a background job", "\nExample: \n> result 1 \n> Shows job result"),
             "workers": (0, "Show status of worker threads", "\nExample: \n> workers \n> Displays worker status"),
         })
-        super().__init__()
 
     def validate_request(self, op: str, *args: object) -> None:
         """Check operation existence and argument count.

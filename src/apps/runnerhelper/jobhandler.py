@@ -1,18 +1,23 @@
 """Background job command handlers."""
 
-from pathlib import Path
+from src.apps.runnerhelper import (
+    InvalidJobError,
+    JobNotFoundError,
+    JobState,
+    Path,
+    RunnerAppHelper,
+)
 
-from src.jobs import InvalidJobError, JobNotFoundError, JobState
 
-
-class JobHandler:
+class JobHandler(RunnerAppHelper):
     """Validate, submit, batch-queue, and inspect background jobs."""
 
-    def __init__(self) -> None:
+    def __init__(self, **kwargs) -> None:
         """Register job-related handlers.
-        Input: none.
+        Input: `data_file` / `log_file` passed along the chain.
         Output: updates `app_handlers`, sets `task_handlers`; returns None.
         """
+        super().__init__(**kwargs)
         self.app_handlers.update({
             "jobs": self._show_jobs,
             "workers": self._show_workers,

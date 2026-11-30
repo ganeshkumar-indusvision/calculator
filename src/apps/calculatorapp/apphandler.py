@@ -1,9 +1,9 @@
 """Calculator command table and command handler table."""
 
-from src.apps.calculatorapp.helper import AppRunner
+from src.apps.calculatorapp import OperandParser
 
 
-class CalculatorAppHandler(AppRunner):
+class CalculatorAppHandler(OperandParser):
     """Build the command table mapping names to bound handler methods.
     Input: none; `self` must be the app instance.
     Output: sets `self.command_info` and `self.app_handlers`; returns None.
