@@ -1,0 +1,24 @@
+"""Runner command registration."""
+
+from src.apps.runnerhelper import CalculatorApp
+
+
+class RunnerAppHandler(CalculatorApp):
+    """Register runner commands."""
+
+    def __init__(self, **kwargs) -> None:
+        """Register runner command metadata.
+        Input: `data_file` / `log_file` passed through to the calculator chain.
+        Output: updates `command_info`; returns None.
+        """
+        super().__init__(**kwargs)
+        self.command_info.update({
+            "fact": (1, "Calculate factorial of n", "\nExample: \n> fact 5 \n> 120"),
+            "primes": (1, "Count primes <= n and largest prime", "\nExample: \n> primes 10 \n> 4 primes, largest 7"),
+            "fib": (1, "Calculate nth Fibonacci number", "\nExample: \n> fib 10 \n> 55"),
+            "submit": (2, "Submit a calculation as background job", "\nExample: \n> submit primes 2000000 \n> Job 1 queued"),
+            "batch": (1, "Submit calculations from a file", "\nExample: \n> batch sums.txt \n> Queued 4 jobs"),
+            "jobs": (0, "List all background jobs", "\nExample: \n> jobs \n> Displays all jobs"),
+            "result": (1, "Show the result of a background job", "\nExample: \n> result 1 \n> Shows job result"),
+            "workers": (0, "Show status of worker threads", "\nExample: \n> workers \n> Displays worker status"),
+        })
