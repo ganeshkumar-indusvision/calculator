@@ -14,7 +14,7 @@ from src.config import (
 from src.core import Calculator, ScientificCalculator
 from src.history import Calculation, History
 from src.jobs import InvalidJobError, Job, JobManager, JobNotFoundError, JobState
-from src.utils import ResultFormatter, Utils, build_parser
+from src.utils import CliParser, ResultFormatter, Utils, build_parser
 from src.worker import Worker
 
 __all__ = [
@@ -26,6 +26,7 @@ __all__ = [
     "Calculation",
     "Calculator",
     "CalculatorApp",
+    "CliParser",
     "History",
     "InvalidJobError",
     "Job",

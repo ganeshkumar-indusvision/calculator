@@ -4,12 +4,17 @@ import argparse
 import json
 import logging
 import os
+import sys
 import threading
 from pathlib import Path
 
 from src.config import DEFAULT_DIGIT_LIMIT
 from src.core import ScientificCalculator
-from src.utils.cli import build_parser, default_worker_count, positive_int
+from src.utils.cli import CliParser
+
+build_parser = CliParser.build_parser
+default_worker_count = CliParser.default_worker_count
+positive_int = CliParser.positive_int
 from src.utils.formatting import ResultFormatter, Utils
 from src.utils.logging_setup import (
     JsonFormatter,
@@ -20,6 +25,7 @@ from src.utils.writer import JsonFileWriter
 
 __all__ = [
     "DEFAULT_DIGIT_LIMIT",
+    "CliParser",
     "JsonFileWriter",
     "JsonFormatter",
     "Path",
@@ -35,5 +41,6 @@ __all__ = [
     "logging",
     "os",
     "positive_int",
+    "sys",
     "threading",
 ]
