@@ -1,4 +1,4 @@
-"""Formatting, logging, CLI, and atomic file-write utilities."""
+"""Logging, CLI, and atomic file-write utilities."""
 
 import argparse
 import json
@@ -15,7 +15,6 @@ from src.utils.cli import CliParser
 build_parser = CliParser.build_parser
 default_worker_count = CliParser.default_worker_count
 positive_int = CliParser.positive_int
-from src.utils.formatting import ResultFormatter, Utils
 from src.utils.logging_setup import (
     JsonFormatter,
     configure_app_logger,
@@ -29,9 +28,7 @@ __all__ = [
     "JsonFileWriter",
     "JsonFormatter",
     "Path",
-    "ResultFormatter",
     "ScientificCalculator",
-    "Utils",
     "argparse",
     "build_parser",
     "configure_app_logger",

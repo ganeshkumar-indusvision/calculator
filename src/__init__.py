@@ -4,6 +4,7 @@ import argparse
 import os
 
 from src.apps import CalculatorApp, ScaledCalculatorApp
+from src.apps.utils import ResultFormatter, Utils
 from src.config import (
     DATA_FILE,
     DEFAULT_DIGIT_LIMIT,
@@ -14,7 +15,7 @@ from src.config import (
 from src.core import Calculator, ScientificCalculator
 from src.history import Calculation, History
 from src.jobs import InvalidJobError, Job, JobManager, JobNotFoundError, JobState
-from src.utils import CliParser, ResultFormatter, Utils, build_parser
+from src.utils import CliParser, build_parser
 from src.worker import Worker
 
 __all__ = [

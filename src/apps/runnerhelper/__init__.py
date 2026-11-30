@@ -3,10 +3,10 @@
 from pathlib import Path  # noqa: I001
 
 from src.apps.calculator_app import CalculatorApp
+from src.apps.utils import Utils
 from src.config import NUM_WORKERS
 from src.core import Calculator, ScientificCalculator
 from src.jobs import InvalidJobError, JobManager, JobNotFoundError, JobState
-from src.utils import Utils
 from src.worker import Worker
 
 from src.apps.runnerhelper.apphandler import RunnerAppHandler

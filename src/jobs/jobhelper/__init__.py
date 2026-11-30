@@ -13,7 +13,7 @@ from pathlib import Path
 from src.config import JOBS_FILE
 from src.core import ScientificCalculator
 from src.history import Calculation, History
-from src.utils import JsonFileWriter, Utils, configure_worker_logger
+from src.utils import JsonFileWriter, configure_worker_logger
 
 from src.jobs.jobhelper.errors import InvalidJobError, JobNotFoundError
 from src.jobs.jobhelper.models import Job, JobState
@@ -35,7 +35,6 @@ __all__ = [
     "JsonFileWriter",
     "Path",
     "ScientificCalculator",
-    "Utils",
     "configure_worker_logger",
     "dataclass",
     "json",
