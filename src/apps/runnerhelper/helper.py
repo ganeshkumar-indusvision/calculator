@@ -55,6 +55,17 @@ class RunnerAppHelper(RunnerAppHandler):
             w.thread.start()
         self._workers_started = True
 
+    def _show_workers(self) -> None:
+        """Log status of every worker thread.
+        Input: none.
+        Output: logs each worker's status; returns None.
+        """
+        if not self._workers_started:
+            self.logger.info("(workers not started — submit a job first)")
+            return
+        for worker in self.workers:
+            self.logger.info(worker.status())
+
     def _process_task_command(self, tokens: tuple) -> None:
         """Dispatch a runner-specific command token tuple.
         Input: `tokens` split command tuple.

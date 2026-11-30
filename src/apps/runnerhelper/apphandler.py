@@ -1,10 +1,10 @@
-"""Runner command registration and status handlers."""
+"""Runner command registration and request validation."""
 
 from src.apps.runnerhelper import CalculatorApp
 
 
 class RunnerAppHandler(CalculatorApp):
-    """Register runner commands and status handlers."""
+    """Register runner commands and validate job requests."""
 
     def __init__(self, **kwargs) -> None:
         """Register runner command metadata.
@@ -35,14 +35,3 @@ class RunnerAppHandler(CalculatorApp):
 
         if len(args) != expected:
             raise ValueError(f"{op} requires {expected} argument(s)")
-
-    def _show_workers(self) -> None:
-        """Log status of every worker thread.
-        Input: none.
-        Output: logs each worker's status; returns None.
-        """
-        if not self._workers_started:
-            self.logger.info("(workers not started — submit a job first)")
-            return
-        for worker in self.workers:
-            self.logger.info(worker.status())
