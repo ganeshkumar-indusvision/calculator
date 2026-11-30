@@ -3,11 +3,11 @@
 from src.jobs.jobhelper import (
     InvalidJobError,
     Job,
-    JobManager,
     JobNotFoundError,
     JobState,
     JobViews,
 )
+from src.jobs.jobmanager import JobManager
 
 __all__ = [
     "InvalidJobError",

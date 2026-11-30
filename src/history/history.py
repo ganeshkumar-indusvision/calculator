@@ -7,16 +7,18 @@ from pathlib import Path
 from src.history.models import Calculation
 from src.utils import AtomicWriter
 
+
 class History:
     """Stores past calculations in order."""
 
     def __init__(self) -> None:
-        """Start with an empty entry list and reentrant lock.
+        """Start with an empty entry list, reentrant lock, and atomic writer.
         Input: none.
-        Output: sets `_entries` and `_lock`; returns None.
+        Output: sets `_entries`, `_lock`, and `_writer`; returns None.
         """
         self._entries: list[Calculation] = []
         self._lock= threading.RLock()
+        self._writer = AtomicWriter()
 
     def add(self, calc: Calculation) -> None:
         """Append a calculation with immutable operand tuple.
@@ -53,7 +55,7 @@ class History:
             "average": sum(results) / len(results),
             }
 
-    def save(self, path: Path, memory: int | float | None) -> None:
+    def save(self, path: Path, memory: float | None) -> None:
         """Write history and memory atomically to a JSON file.
         Input: `path` target file, `memory` stored value.
         Output: persists JSON to `path`; returns None.
@@ -68,7 +70,7 @@ class History:
                     for c in self._entries
                 ],
             }
-            AtomicWriter().write_json(path, data)
+            self._writer.write_json(path, data)
 
     def load(self, path: Path, on_warning: object = None) -> int | float | None:
         """Load history and memory from JSON, quarantining bad files.

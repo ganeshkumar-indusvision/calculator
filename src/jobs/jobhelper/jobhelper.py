@@ -1,44 +1,20 @@
+"""Job manager helpers: submission, persistence, state transitions, and queries."""
+
 import json
 import logging
 import os
-import queue
-import threading
 import time
 from pathlib import Path
 
-from src.history import Calculation, History
+from src.history import Calculation
 from src.jobs.jobhelper.errors import JobNotFoundError
 from src.jobs.jobhelper.models import Job, JobState
-from src.jobs.jobhelper.views import JobViews
-from src.core import ScientificCalculator
-from src.config import JOBS_FILE
-from src.utils import AtomicWriter, Utils, configure_worker_logger
+from src.utils import configure_worker_logger
 
-class JobManager(JobViews):
-    """Manage queued calculation jobs and their persisted state.
 
-    The manager creates and tracks jobs, coordinates access from multiple
-    threads, records completed calculations in the history, and persists job
-    and history data when required. Job results and failures can be queried by
-    their assigned integer IDs.
-    """
+class JobHelper:
+    """Provide job operations used by JobManager."""
 
-    def __init__(self, calculator: ScientificCalculator, history: History, utils: Utils,logger: logging.Logger, jobs_file: Path | None = None,data_file: Path | None = None) -> None:
-        self.calculator = calculator
-        self.history = history           
-        self.jobs: dict[int, Job] = {}
-        self.queue: queue.Queue[int] = queue.Queue()
-        self.lock = threading.RLock() # Using this because if there is multiple locks aquring by same thread under it is should not cause  deadlock
-        self.stop_event = threading.Event()
-        self._next_id: int = 1 
-        self.jobs_file = jobs_file if jobs_file is not None else JOBS_FILE
-        self.utils = utils
-        self.logger = self._init_file_logger(logger)
-        self.info_logger = logger
-        self.data_file = data_file
-        self.atomic_writer = AtomicWriter()
-    
-    
     def batch_submit(self, jobs: list[tuple[str, tuple]]) -> list[int]:
         """Add multiple jobs to the queue and save once."""
         if not jobs:
@@ -47,6 +23,7 @@ class JobManager(JobViews):
             job_ids = [self._enqueue(command, operands).id for command, operands in jobs]
         self.save()
         return job_ids
+
     def _init_file_logger(self, logger: logging.Logger) -> logging.Logger:
         return configure_worker_logger(logger)
 
@@ -58,6 +35,7 @@ class JobManager(JobViews):
         self.save()
         self.logger.info(f"Job-{job.id} Queued ({command} {operands})")
         return job.id
+
     def _enqueue(self, command: str, operands: tuple) -> Job:
         job_id = self._next_id
         self._next_id += 1
@@ -66,13 +44,13 @@ class JobManager(JobViews):
         self.queue.put(job_id)
         return job
 
-    def get(self, job_id: int) -> Job: 
+    def get(self, job_id: int) -> Job:
         with self.lock:
             if job_id not in self.jobs:
                 raise JobNotFoundError(job_id=job_id)
             return self.jobs[job_id]
-    
-    def record_calculation(self,op: str,operands: tuple,result: object,data_file: Path | None = None,memory: object = None) -> None:
+
+    def record_calculation(self, op: str, operands: tuple, result: object, data_file: Path | None = None, memory: object = None) -> None:
         with self.lock:
             value = result[0] if op == "primes" else result
             value, _ = self.utils.check_digit(value)
@@ -85,6 +63,7 @@ class JobManager(JobViews):
                     self.history.save(target_file, mem)
                 except OSError as e:
                     self.logger.warning(f"Could not save history: {e}")
+
     def finish(self, job_id: int, result: object) -> None:
         with self.lock:
             if job_id not in self.jobs:
@@ -98,10 +77,10 @@ class JobManager(JobViews):
         formatted = self.utils.formate_msg(job.command, result)
         self.logger.info(f"Job {job_id} Finished ({job.command} {job.operands} = {formatted})")
 
-    def fail(self, job_id: int, error: str) -> None: 
+    def fail(self, job_id: int, error: str) -> None:
         with self.lock:
             if job_id not in self.jobs:
-                return      
+                return
             job = self.jobs[job_id]
             job.finished_at = time.time()
             job.error = error
@@ -109,25 +88,25 @@ class JobManager(JobViews):
         self.save()
         self.logger.error(f"Job {job_id} Failed ({job.command} {job.operands} Error = {error})")
 
-    def save(self) -> None: 
+    def save(self) -> None:
         # Currenty this i feel need iteration we can improve this problem.
         with self.lock:
-            data = {str(job_id):{
+            data = {str(job_id): {
                 "id": job.id,
                 "command": job.command,
-                "operands":tuple(job.operands),
-                "state":job.state.value,
-                "result":job.result,
-                "error":job.error,
-                "started_at":job.started_at,
-                "finished_at":job.finished_at,}
-              for job_id,job in self.jobs.items()
+                "operands": tuple(job.operands),
+                "state": job.state.value,
+                "result": job.result,
+                "error": job.error,
+                "started_at": job.started_at,
+                "finished_at": job.finished_at,
+            }
+                for job_id, job in self.jobs.items()
             }
             try:
                 self.atomic_writer.write_json(self.jobs_file, data)
             except OSError as e:
                 self.logger.warning(f"Could not save jobs: {e}")
-
 
     def mark_running(self, job_id: int) -> Job | None:
         with self.lock:
@@ -135,11 +114,10 @@ class JobManager(JobViews):
                 return None
             job = self.jobs[job_id]
             job.state = JobState.RUNNING
-            job.started_at = time.time() 
+            job.started_at = time.time()
         self.save()
         self.logger.debug(f"Job {job_id} Running ({job.command} {job.operands})")
         return job
-
 
     def load(self) -> int:
         """Load jobs from the file and mark unfinished ones as interrupted."""

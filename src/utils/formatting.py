@@ -1,10 +1,7 @@
 """Logging and output formatting helpers."""
 
-import json
-import logging
+from src.utils import DEFAULT_DIGIT_LIMIT, ScientificCalculator
 
-from src.core import ScientificCalculator
-from src.config import DEFAULT_DIGIT_LIMIT
 
 class ResultFormatter:
 

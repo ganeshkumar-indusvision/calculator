@@ -1,5 +1,4 @@
-from dataclasses import dataclass
-from enum import Enum
+from src.jobs.jobhelper import Enum, dataclass
 
 
 class JobState(Enum):

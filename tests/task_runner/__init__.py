@@ -20,7 +20,8 @@ from src import (
     Utils,
     Worker,
 )
-from src.launcher import build_parser, default_worker_count, main
+from src.launcher import main
+from src.utils import build_parser, default_worker_count
 from tests.task_runner.data import (
     JobManagerData,
     ScientificCalculatorData,

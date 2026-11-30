@@ -1,9 +1,6 @@
 """Single atomic write class: pass any args; it performs the save."""
 
-import json
-import os
-import threading
-from pathlib import Path
+from src.utils import Path, json, os, threading
 
 
 class AtomicWriter:
@@ -13,13 +10,6 @@ class AtomicWriter:
         Output: sets `self.encoding`; returns None.
         """
         self.encoding = encoding
-
-    def write_text(self, path, text: str) -> None:
-        """Atomically write plain text to a file path.
-        Input: `path` target file, `text` string content.
-        Output: writes file atomically; returns None.
-        """
-        self._atomic_replace(Path(path), text)
 
     def write_json(self, path, data,indent: int = 2) -> None:
         """Serialize data as JSON and write atomically.

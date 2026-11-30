@@ -1,7 +1,7 @@
 """Logging configuration."""
 
-import json
-import logging
+from src.utils import json, logging
+
 
 class JsonFormatter(logging.Formatter):
     """Formats log records as JSON strings for the file."""
