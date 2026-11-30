@@ -1,15 +1,13 @@
 """Interactive calculator application."""
 
 from src.apps.calculatorapp import (
+    Calculation,
     Calculator,
-    CalculatorAppBase,
-    DATA_FILE,
-    History,
-    LOG_FILE,
+    CalculatorAppHandler,
 )
 
 
-class CalculatorApp(CalculatorAppBase):
+class CalculatorApp(CalculatorAppHandler):
     """Reads commands from the user and prints results."""
 
     def __init__(self, data_file=None, log_file=None) -> None:
@@ -17,15 +15,7 @@ class CalculatorApp(CalculatorAppBase):
         Input: `data_file`, `log_file` optional paths.
         Output: sets app attributes and loads history; returns None.
         """
-        self.calculator = self._make_calculator()
-        self.data_file = data_file if data_file is not None else DATA_FILE
-        self.log_file = log_file if log_file is not None else LOG_FILE
-        self.history = History()
-        self.memory = None
-        self.running = True
-        super().__init__()
-        self._calculator_logger_init()
-        self._load_history()
+        super().__init__(data_file=data_file, log_file=log_file)
 
     def _make_calculator(self) -> Calculator:
         """Return the calculator instance; override to use a subclass.
@@ -41,6 +31,17 @@ class CalculatorApp(CalculatorAppBase):
         """
         self.logger.debug(f"{op} {operands} {result}")
         self.logger.info("%s", result)
+
+    def _record_result(self, op, operands, result) -> None:
+        """Add a typed calculation to history and save it.
+        Input: `op`, `operands`, `result`.
+        Output: appends to history, saves file; returns None.
+        """
+        self.history.add(Calculation(op, operands, result))
+        try:
+            self.history.save(self.data_file, self.memory)
+        except OSError as e:
+            self.logger.warning(f"Warning: could not save history: {e}")
 
     def handle_command(self, command: str) -> None:
         """Parse and execute a single command.

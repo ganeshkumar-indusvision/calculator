@@ -1,73 +1,20 @@
-"""Calculator operand parsing, command table, and command handler table."""
+"""Calculator command table and command handler table."""
 
-from decimal import Decimal, InvalidOperation
-
-
-class OperandParser:
-    """Parse and validate numeric operands."""
-
-    def _validate_input(self, command: tuple) -> bool:
-        """Check whether the command name is registered.
-        Input: `command` token tuple.
-        Output: True if valid, otherwise logs warning and returns False.
-        """
-        if command[0].lower() not in self.command_info:
-            self.logger.warning(f"Unknown command '{command[0]}'. Type 'help' to see options.")
-            return False
-        return True
-
-    def _convert_one(self, arg: str) -> int | float:
-        """Convert one argument string or resolve 'last'.
-        Input: `arg` operand string.
-        Output: parsed int or float; raises ValueError if invalid.
-        """
-        if arg.lower() == "last":
-            last = self.history.last_result()
-            if last is None:
-                raise ValueError("No previous result yet")
-            return last
-        value = self._detect_numeric_type(arg)
-        if value is None:
-            raise ValueError(f"'{arg}' is not a valid number")
-        return value
-
-    def _convert_args(self, args: tuple) -> tuple | None:
-        """Convert all operand strings to numbers.
-        Input: `args` tuple of operand strings.
-        Output: tuple of numbers, or None on error.
-        """
-        try:
-            return tuple(self._convert_one(arg) for arg in args)
-        except ValueError as e:
-            self.logger.warning("%s", e)
-            return None
-
-    def _detect_numeric_type(self, text: str) -> int | float | None:
-        """Parse text into a finite int or float.
-        Input: `text` numeric string.
-        Output: int, float, or None if not a finite number.
-        """
-        try:
-            d = Decimal(text)
-        except InvalidOperation:
-            return None
-        if not d.is_finite():
-            return None
-        if d == d.to_integral_value():
-            return int(d)
-        return float(d)
+from src.apps.calculatorapp.helper import AppRunner
 
 
-class CalculatorAppHandler:
+class CalculatorAppHandler(AppRunner):
     """Build the command table mapping names to bound handler methods.
     Input: none; `self` must be the app instance.
     Output: sets `self.command_info` and `self.app_handlers`; returns None.
     """
-    def __init__(self) -> None:
+
+    def __init__(self, **kwargs) -> None:
         """Populate default command metadata and handler mapping.
-        Input: none.
+        Input: `data_file` / `log_file` passed through to the foundation.
         Output: sets `self.command_info` and `self.app_handlers`; returns None.
         """
+        super().__init__(**kwargs)
         self.command_info: dict[str, tuple[int, str, str]] = {
             "add": (2, "Add two numbers","\nExample: \n> add 1 3 \n> 4"),
             "sub": (2, "Subtract two numbers ","\nExample: \n> sub 5 2 \n> 3"),
@@ -98,6 +45,16 @@ class CalculatorAppHandler:
             "exit": self._exit,
             "quit": self._exit,
         }
+
+    def _validate_input(self, command: tuple) -> bool:
+        """Check whether the command name is registered.
+        Input: `command` token tuple.
+        Output: True if valid, otherwise logs warning and returns False.
+        """
+        if command[0].lower() not in self.command_info:
+            self.logger.warning(f"Unknown command '{command[0]}'. Type 'help' to see options.")
+            return False
+        return True
 
     def _help(self, op: str | None = None) -> None:
         """Show every command, or details for one command.

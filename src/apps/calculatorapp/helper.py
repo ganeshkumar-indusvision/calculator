@@ -1,14 +1,51 @@
-"""Calculator app non-overridden lifecycle, persistence, and command-loop helpers."""
+"""Calculator app foundation, operand parsing, and command loop."""
 
-from src.history import Calculation
+from collections.abc import Callable
+from decimal import Decimal, InvalidOperation
+
+from src.config import DATA_FILE, LOG_FILE
+from src.core import Calculator
+from src.history import History
 from src.utils import configure_app_logger
 
 
-class Data:
-    """Resolve data/log paths, create the logger, and load saved history.
-    Input: `data_file`, `log_file` optional paths.
-    Output: sets `data_file`, `log_file`, `logger`, `memory`; returns None.
-    """
+class AppFoundation:
+    """Own shared app state and declare the members the command loop uses."""
+
+    calculator: Calculator
+    command_info: dict[str, tuple[int, str, str]]
+    app_handlers: dict[str, Callable]
+
+    def __init__(self, data_file=None, log_file=None) -> None:
+        self.calculator = self._make_calculator()
+        self.data_file = data_file if data_file is not None else DATA_FILE
+        self.log_file = log_file if log_file is not None else LOG_FILE
+        self.history = History()
+        self.memory = None
+        self.running = True
+        self._calculator_logger_init()
+        self._load_history()
+
+    def _make_calculator(self) -> Calculator:
+        """Return the calculator instance; implemented by the concrete app."""
+        raise NotImplementedError
+
+    def _display_result(self, op, operands, result) -> None:
+        """Report a result; implemented by the concrete app."""
+        raise NotImplementedError
+
+    def _record_result(self, op, operands, result) -> None:
+        """Persist a result; implemented by the concrete app."""
+        raise NotImplementedError
+
+    def handle_command(self, command: str) -> None:
+        """Handle one command; implemented by the concrete app."""
+        raise NotImplementedError
+
+    def _exit(self) -> None:
+        """Stop the app; implemented by the concrete app."""
+        raise NotImplementedError
+
     def _calculator_logger_init(self) -> None:
         """Create this app's logger.
         Input: none.
@@ -29,24 +66,52 @@ class Data:
         self.logger.info(f"Loaded {len(self.history)} past calculations from {self.data_file}")
 
 
-class HistoryHelper:
-    """Own the history, memory, and running flag.
-    Input: none.
-    Output: sets `history`, `memory`, `running`; returns None.
-    """
-    def _record_result(self, op, operands, result) -> None:
-        """Add a calculation to history and save it.
-        Input: `op`, `operands`, `result`.
-        Output: appends to history, saves file; returns None.
+class OperandParser(AppFoundation):
+    """Parse and validate numeric operands."""
+
+    def _convert_one(self, arg: str) -> int | float:
+        """Convert one argument string or resolve 'last'.
+        Input: `arg` operand string.
+        Output: parsed int or float; raises ValueError if invalid.
         """
-        self.history.add(Calculation(op, operands, result))
+        if arg.lower() == "last":
+            last = self.history.last_result()
+            if last is None:
+                raise ValueError("No previous result yet")
+            return last
+        value = self._detect_numeric_type(arg)
+        if value is None:
+            raise ValueError(f"'{arg}' is not a valid number")
+        return value
+
+    def _convert_args(self, args: tuple) -> tuple | None:
+        """Convert all operand strings to numbers.
+        Input: `args` tuple of operand strings.
+        Output: tuple of numbers, or None on error.
+        """
         try:
-            self.history.save(self.data_file, self.memory)
-        except OSError as e:
-            self.logger.warning(f"Warning: could not save history: {e}")
+            return tuple(self._convert_one(arg) for arg in args)
+        except ValueError as e:
+            self.logger.warning("%s", e)
+            return None
+
+    def _detect_numeric_type(self, text: str) -> int | float | None:
+        """Parse text into a finite int or float.
+        Input: `text` numeric string.
+        Output: int, float, or None if not a finite number.
+        """
+        try:
+            d = Decimal(text)
+        except InvalidOperation:
+            return None
+        if not d.is_finite():
+            return None
+        if d == d.to_integral_value():
+            return int(d)
+        return float(d)
 
 
-class AppRunner:
+class AppRunner(OperandParser):
     """Independent command processing and interactive loop."""
 
     def _process_command(self, tokens: tuple) -> None:

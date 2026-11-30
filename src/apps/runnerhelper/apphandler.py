@@ -5,9 +5,9 @@ class RunnerAppHandler:
     """Register runner commands and inspect worker status."""
 
     def __init__(self) -> None:
-        """Register runner commands and handler mappings.
+        """Register runner command metadata.
         Input: none.
-        Output: updates `command_info`, `app_handlers`, sets `task_handlers`; returns None.
+        Output: updates `command_info`, then delegates handler registration; returns None.
         """
         self.command_info.update({
             "fact": (1, "Calculate factorial of n", "\nExample: \n> fact 5 \n> 120"),
@@ -19,15 +19,7 @@ class RunnerAppHandler:
             "result": (1, "Show the result of a background job", "\nExample: \n> result 1 \n> Shows job result"),
             "workers": (0, "Show status of worker threads", "\nExample: \n> workers \n> Displays worker status"),
         })
-        self.app_handlers.update({
-            "jobs": self._show_jobs,
-            "workers": self._show_workers,
-        })
-        self.task_handlers = {
-            "submit": self._handle_submit,
-            "batch": self._handle_batch,
-            "result": self._handle_result,
-        }
+        super().__init__()
 
     def validate_request(self, op: str, *args: object) -> None:
         """Check operation existence and argument count.

@@ -20,11 +20,11 @@ class RunnerAppBase(
 
 
 __all__ = [
+    "NUM_WORKERS",
     "Calculator",
     "CalculatorApp",
     "JobHandler",
     "JobManager",
-    "NUM_WORKERS",
     "RunnerAppBase",
     "RunnerAppHandler",
     "RunnerAppHelper",

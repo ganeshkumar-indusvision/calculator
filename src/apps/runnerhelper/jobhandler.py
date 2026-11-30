@@ -8,6 +8,21 @@ from src.jobs import InvalidJobError, JobNotFoundError, JobState
 class JobHandler:
     """Validate, submit, batch-queue, and inspect background jobs."""
 
+    def __init__(self) -> None:
+        """Register job-related handlers.
+        Input: none.
+        Output: updates `app_handlers`, sets `task_handlers`; returns None.
+        """
+        self.app_handlers.update({
+            "jobs": self._show_jobs,
+            "workers": self._show_workers,
+        })
+        self.task_handlers = {
+            "submit": self._handle_submit,
+            "batch": self._handle_batch,
+            "result": self._handle_result,
+        }
+
     def _validate_submit(self, args: tuple, allow_last: bool = False) -> tuple[str, tuple]:
         """Validate and convert arguments for a background job.
         Input: `args` raw tokens, `allow_last` flag.

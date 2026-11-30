@@ -1,10 +1,10 @@
 """Task runner application."""
 
 from src.apps.runnerhelper import (
+    NUM_WORKERS,
     Calculator,
     CalculatorApp,
     JobManager,
-    NUM_WORKERS,
     RunnerAppBase,
     RunnerAppHandler,
     ScientificCalculator,
@@ -58,6 +58,14 @@ class ScaledCalculatorApp(CalculatorApp, RunnerAppBase):
         msg = self.utils.formate_msg(op,result)
         self.logger.debug(f"{op} {operands} {msg}")
         self.logger.info("%s", msg)
+
+    def _record_result(self, op, operands, result) -> None:
+        """Record a typed calculation under the job manager's lock.
+        Input: `op`, `operands`, `result`.
+        Output: appends to history and saves through the base; returns None.
+        """
+        with self.manager.lock:
+            super()._record_result(op, operands, result)
 
     def _exit(self) -> None:
         """Stop workers, save jobs, and exit cleanly.

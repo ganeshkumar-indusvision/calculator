@@ -2,40 +2,25 @@
 
 import readline
 
-from src.apps.calculatorapp.apphandler import (
-    CalculatorAppHandler,
-    OperandParser,
-)
+from src.apps.calculatorapp.apphandler import CalculatorAppHandler
 from src.apps.calculatorapp.helper import (
+    AppFoundation,
     AppRunner,
-    Data,
-    HistoryHelper,
+    OperandParser,
 )
 from src.config import DATA_FILE, LOG_FILE
 from src.core import Calculator
-from src.history import History
-
-
-class CalculatorAppBase(
-    AppRunner,
-    OperandParser,
-    CalculatorAppHandler,
-    HistoryHelper,
-    Data,
-):
-    """Combined flat mixin base for CalculatorApp."""
-
+from src.history import Calculation, History
 
 __all__ = [
-    "AppRunner",
-    "Calculator",
-    "CalculatorAppBase",
-    "CalculatorAppHandler",
     "DATA_FILE",
-    "Data",
-    "History",
-    "HistoryHelper",
     "LOG_FILE",
+    "AppFoundation",
+    "AppRunner",
+    "Calculation",
+    "Calculator",
+    "CalculatorAppHandler",
+    "History",
     "OperandParser",
     "readline",
 ]
