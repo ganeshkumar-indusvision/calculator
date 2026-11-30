@@ -1,10 +1,10 @@
-"""Runner command registration and request validation."""
+"""Runner command registration."""
 
 from src.apps.runnerhelper import CalculatorApp
 
 
 class RunnerAppHandler(CalculatorApp):
-    """Register runner commands and validate job requests."""
+    """Register runner commands."""
 
     def __init__(self, **kwargs) -> None:
         """Register runner command metadata.
@@ -22,16 +22,3 @@ class RunnerAppHandler(CalculatorApp):
             "result": (1, "Show the result of a background job", "\nExample: \n> result 1 \n> Shows job result"),
             "workers": (0, "Show status of worker threads", "\nExample: \n> workers \n> Displays worker status"),
         })
-
-    def validate_request(self, op: str, *args: object) -> None:
-        """Check operation existence and argument count.
-        Input: `op` command name, `args` operands.
-        Output: None; raises ValueError if invalid.
-        """
-        if op not in self.calculator.operations:
-            raise ValueError(f"Unknown operation: {op}")
-
-        expected, _ = self.calculator.operations[op]
-
-        if len(args) != expected:
-            raise ValueError(f"{op} requires {expected} argument(s)")

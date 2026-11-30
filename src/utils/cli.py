@@ -26,12 +26,35 @@ class CliParser:
     Output: parser accepting only --worker [N] plus built-in -h/--help.
     """
 
+    def __init__(self) -> None:
+        """Build the parser that accepts only --worker [N].
+        Input: none.
+        Output: sets `self.parser` with argparse's built-in -h/--help.
+        """
+
+        # Simple cli argument paraser
+        self.parser = _ArgumentParser(
+            prog="main.py",
+            description="Run the calculator, or the job runner with --worker [N].",
+        )
+        self.parser.add_argument(
+            "--worker",
+            nargs="?",
+            const=self.default_worker_count(),
+            type=self.positive_int,
+            default=None,
+            metavar="N",
+            help="run as background-task runner with N workers (default: CPUs-1)",
+        )
+
     @staticmethod
     def default_worker_count() -> int:
         """Return the default worker count.
         Input: none.
         Output: CPU count minus one, at least 1.
         """
+        # As this is mostly CPU intesive task it is not worth adding more than CPU core count
+
         return max(1, (os.cpu_count() or 1) - 1)
 
     @staticmethod
@@ -50,21 +73,8 @@ class CliParser:
 
     @staticmethod
     def build_parser() -> argparse.ArgumentParser:
-        """Build the parser that accepts only --worker [N].
+        """Return the parser initialized by `__init__`.
         Input: none.
         Output: configured parser with argparse's built-in -h/--help.
         """
-        parser = _ArgumentParser(
-            prog="main.py",
-            description="Run the calculator, or the job runner with --worker [N].",
-        )
-        parser.add_argument(
-            "--worker",
-            nargs="?",
-            const=CliParser.default_worker_count(),
-            type=CliParser.positive_int,
-            default=None,
-            metavar="N",
-            help="run as background-task runner with N workers (default: CPUs-1)",
-        )
-        return parser
+        return CliParser().parser

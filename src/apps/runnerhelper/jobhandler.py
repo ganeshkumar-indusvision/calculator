@@ -28,6 +28,19 @@ class JobHandler(RunnerAppHelper):
             "result": self._handle_result,
         }
 
+    def validate_request(self, op: str, *args: object) -> None:
+        """Check operation existence and argument count.
+        Input: `op` command name, `args` operands.
+        Output: None; raises ValueError if invalid.
+        """
+        if op not in self.calculator.operations:
+            raise ValueError(f"Unknown operation: {op}")
+
+        expected, _ = self.calculator.operations[op]
+
+        if len(args) != expected:
+            raise ValueError(f"{op} requires {expected} argument(s)")
+
     def _validate_submit(self, args: tuple, allow_last: bool = False) -> tuple[str, tuple]:
         """Validate and convert arguments for a background job.
         Input: `args` raw tokens, `allow_last` flag.

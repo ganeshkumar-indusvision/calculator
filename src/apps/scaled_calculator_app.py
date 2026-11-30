@@ -8,12 +8,12 @@ from src.apps.runnerhelper import (
 
 
 class ScaledCalculatorApp(JobHandler):
-    """The calculator app plus background job commands."""
+    """A calculator that runs your calculations in the background using workers."""
 
     def __init__(self, data_file=None, log_file=None, jobs_file=None, num_workers: int | None = None) -> None:
-        """Forward app options down the runner chain.
-        Input: optional `data_file`, `log_file`, `jobs_file`, `num_workers`.
-        Output: initializes the chain; returns None.
+        """Set up the calculator and its workers.
+        Input: `data_file`, `log_file`, `jobs_file`, and `num_workers`.
+        Output: returns nothing; the app is ready to use.
         """
         super().__init__(data_file=data_file, log_file=log_file,
                          jobs_file=jobs_file, num_workers=num_workers)
