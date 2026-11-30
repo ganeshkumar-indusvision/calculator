@@ -2,7 +2,6 @@
 
 from src.apps.calculatorapp import (
     Calculation,
-    Calculator,
     CalculatorAppHandler,
 )
 
@@ -16,13 +15,6 @@ class CalculatorApp(CalculatorAppHandler):
         Output: sets app attributes and loads history; returns None.
         """
         super().__init__(data_file=data_file, log_file=log_file)
-
-    def _make_calculator(self) -> Calculator:
-        """Return the calculator instance; override to use a subclass.
-        Input: none.
-        Output: a Calculator instance.
-        """
-        return Calculator()
 
     def _display_result(self,op, operands, result):
         """Print one calculation result.

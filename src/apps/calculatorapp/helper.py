@@ -3,6 +3,7 @@
 from src.apps.calculatorapp import (
     DATA_FILE,
     LOG_FILE,
+    Calculator,
     Decimal,
     History,
     InvalidOperation,
@@ -22,6 +23,13 @@ class AppFoundation:
         self.running = True
         self._calculator_logger_init()
         self._load_history()
+
+    def _make_calculator(self) -> Calculator:
+        """Return the calculator instance; override to use a subclass.
+        Input: none.
+        Output: a Calculator instance.
+        """
+        return Calculator()
 
     def _calculator_logger_init(self) -> None:
         """Create this app's logger.
