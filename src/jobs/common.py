@@ -1,6 +1,6 @@
 """Job data models."""
 
-from src.jobs.jobhelper import Enum, dataclass
+from src.jobs import Enum, dataclass
 
 
 class JobState(Enum):
@@ -27,9 +27,6 @@ class Job:
 
     @property
     def duration(self) -> float | None:
-        """Return elapsed seconds, or None while unfinished.
-        Input: none.
-        Output: finish time minus start time, or None.
-        """
+        """Return elapsed seconds, or None while unfinished. Input: none. Output: elapsed seconds or None."""
         if self.started_at is not None and self.finished_at is not None:
             return self.finished_at - self.started_at

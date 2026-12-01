@@ -7,7 +7,6 @@ from src.jobs import (
     History,
     Job,
     JobHelper,
-    JobViews,
     JsonFileWriter,
     Path,
     ScientificCalculator,
@@ -20,7 +19,7 @@ if TYPE_CHECKING:
     from src.apps.utils import Utils
 
 
-class JobManager(JobHelper, JobViews):
+class JobManager(JobHelper):
     """Manage queued calculation jobs and their persisted state."""
 
     def __init__(self, calculator: ScientificCalculator, history: History, utils: "Utils", logger: logging.Logger, jobs_file: Path | None = None, data_file: Path | None = None) -> None:

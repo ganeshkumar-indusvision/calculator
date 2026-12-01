@@ -23,13 +23,13 @@ from input.config import (
     NUM_WORKERS,
 )
 
-from src.apps import CalculatorApp, ScaledCalculatorApp
-from src.apps.utils import ResultFormatter, Utils
 from src.core import Calculator, ScientificCalculator
+from src.utils import CliParser, build_parser, configure_app_logger
 from src.history import Calculation, History
-from src.jobs import InvalidJobError, Job, JobManager, JobNotFoundError, JobState
-from src.utils import CliParser, build_parser
+from src.jobs import InvalidJobError, Job, JobManager, JobNotFoundError, JobState, raise_job_error
 from src.worker import Worker
+from src.apps.utils import ResultFormatter, Utils
+from src.apps import CalculatorApp, ScaledCalculatorApp
 
 __all__ = [
     "DATA_FILE",
@@ -64,6 +64,7 @@ __all__ = [
     "namedtuple",
     "os",
     "queue",
+    "raise_job_error",
     "readline",
     "sys",
     "threading",

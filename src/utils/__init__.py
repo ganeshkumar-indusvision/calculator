@@ -3,6 +3,7 @@
 from src import Path, argparse, json, logging, os, sys, threading  # noqa: I001
 
 from src.utils.cli import CliParser
+from src.utils.errors import InvalidJobError, JobNotFoundError, raise_job_error
 from src.utils.logging_setup import (
     JsonFormatter,
     configure_app_logger,
@@ -16,6 +17,8 @@ positive_int = CliParser.positive_int
 
 __all__ = [
     "CliParser",
+    "InvalidJobError",
+    "JobNotFoundError",
     "JsonFileWriter",
     "JsonFormatter",
     "Path",
@@ -28,6 +31,7 @@ __all__ = [
     "logging",
     "os",
     "positive_int",
+    "raise_job_error",
     "sys",
     "threading",
 ]

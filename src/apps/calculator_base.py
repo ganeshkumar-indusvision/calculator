@@ -1,6 +1,6 @@
-"""Calculator app foundation, operand parsing, and command handlers."""
+"""Base state, operand parsing, and built-in command handlers for CalculatorApp."""
 
-from src.apps.calculatorApp import (
+from src import (
     DATA_FILE,
     LOG_FILE,
     Calculator,
@@ -11,11 +11,11 @@ from src.apps.calculatorApp import (
 )
 
 
-class CalculatorAppHandler:
-    """Shared state, operand parsing, and command handlers for CalculatorApp."""
+class CalculatorBase:
+    """Own shared state, operand parsing, and built-in non-math commands."""
 
     def __init__(self, data_file=None, log_file=None) -> None:
-        """Initialize state, history, logger, and command tables. Input: `data_file`, `log_file`. Output: None."""
+        """Initialize calculator state, history, logger, and command tables. Input: `data_file`, `log_file`. Output: None."""
         self.calculator = self._make_calculator()
         self.data_file = data_file if data_file is not None else DATA_FILE
         self.log_file = log_file if log_file is not None else LOG_FILE
@@ -56,7 +56,7 @@ class CalculatorAppHandler:
         }
 
     def _make_calculator(self) -> Calculator:
-        """Return the calculator instance. Input: none. Output: a Calculator instance."""
+        """Return the calculator instance; override to use a subclass. Input: none. Output: Calculator."""
         return Calculator()
 
     def _calculator_logger_init(self) -> None:
@@ -68,12 +68,19 @@ class CalculatorAppHandler:
         )
 
     def _load_history(self) -> None:
-        """Load saved history and memory. Input: none. Output: sets `self.memory`; returns None."""
+        """Load saved history and memory from the data file. Input: none. Output: sets `self.memory`; returns None."""
         self.memory = self.history.load(self.data_file, on_warning=self.logger.warning)
         self.logger.info(f"Loaded {len(self.history)} past calculations from {self.data_file}")
 
+    def _save_history(self, label: str = "history") -> None:
+        """Persist history and memory, logging a warning on write error. Input: `label`. Output: None."""
+        try:
+            self.history.save(self.data_file, self.memory)
+        except OSError as e:
+            self.logger.warning(f"Warning: could not save {label}: {e}")
+
     def _convert_one(self, arg: str) -> int | float:
-        """Convert one argument or 'last'. Input: `arg` string. Output: int or float; raises ValueError."""
+        """Convert one argument string or resolve 'last'. Input: `arg`. Output: int or float; raises ValueError."""
         if arg.lower() == "last":
             last = self.history.last_result()
             if last is None:
@@ -85,7 +92,7 @@ class CalculatorAppHandler:
         return value
 
     def _convert_args(self, args: tuple) -> tuple | None:
-        """Convert all operand strings. Input: `args` tuple. Output: tuple of numbers, or None on error."""
+        """Convert all operand strings to numbers. Input: `args` tuple. Output: tuple of numbers or None."""
         try:
             return tuple(self._convert_one(arg) for arg in args)
         except ValueError as e:
@@ -93,7 +100,7 @@ class CalculatorAppHandler:
             return None
 
     def _detect_numeric_type(self, text: str) -> int | float | None:
-        """Parse text into a finite number. Input: `text` string. Output: int, float, or None."""
+        """Parse text into a finite int or float. Input: `text` string. Output: int, float, or None."""
         try:
             d = Decimal(text)
         except InvalidOperation:
@@ -105,14 +112,14 @@ class CalculatorAppHandler:
         return float(d)
 
     def _validate_input(self, command: tuple) -> bool:
-        """Check whether command is registered. Input: `command` tuple. Output: True if valid, else False."""
+        """Check whether the command name is registered. Input: `command` tuple. Output: bool."""
         if command[0].lower() not in self.command_info:
             self.logger.warning(f"Unknown command '{command[0]}'. Type 'help' to see options.")
             return False
         return True
 
     def _help(self, op: str | None = None) -> None:
-        """Show all commands or one command. Input: `op` optional name. Output: logs help; returns None."""
+        """Show every command, or details for one command. Input: `op` optional name. Output: logs help; returns None."""
         if op is None:
             for key, value in self.command_info.items():
                 self.logger.info("%s : %s", key, value[1])
@@ -122,7 +129,7 @@ class CalculatorAppHandler:
             self.logger.warning(f"Unknown command '{op}'. Type 'help' to see options.")
 
     def _command_help(self, op: str) -> None:
-        """Show description and example. Input: `op` command name. Output: logs details; returns None."""
+        """Show description and example for one command. Input: `op` command name. Output: logs details; returns None."""
         self.logger.info("%s : %s %s", op, self.command_info[op][1], self.command_info[op][2])
 
     def _print_history(self) -> None:
@@ -130,7 +137,7 @@ class CalculatorAppHandler:
         self.logger.info("%s", self.history)
 
     def _print_stats(self) -> None:
-        """Print count, min, max, and average. Input: none. Output: logs stats; returns None."""
+        """Print count, min, max, and average of results. Input: none. Output: logs stats; returns None."""
         stats = self.history.stats()
         if stats["count"] == 0:
             self.logger.info("No calculations yet")
@@ -141,29 +148,23 @@ class CalculatorAppHandler:
         )
 
     def _clear_history(self) -> None:
-        """Clear history and persist it. Input: none. Output: empties history, saves file; returns None."""
+        """Clear the history and persist it. Input: none. Output: empties history, saves file; returns None."""
         self.history.clear()
-        try:
-            self.history.save(self.data_file, self.memory)
-        except OSError as e:
-            self.logger.warning(f"Warning: could not save history: {e}")
+        self._save_history("history")
         self.logger.info("History cleared")
 
     def _memory_store(self) -> None:
-        """Store last result in memory. Input: none. Output: sets `self.memory`, saves file; returns None."""
+        """Store the last result in memory. Input: none. Output: sets `self.memory`, saves file; returns None."""
         last = self.history.last_result()
         if last is None:
             self.logger.info("No previous result yet")
             return
         self.memory = last
-        try:
-            self.history.save(self.data_file, self.memory)
-        except OSError as e:
-            self.logger.warning(f"Warning: could not save memory: {e}")
+        self._save_history("memory")
         self.logger.info(f"Stored {last} in memory")
 
     def _memory_recall(self) -> None:
-        """Print stored memory value. Input: none. Output: logs memory or notice; returns None."""
+        """Print the stored memory value. Input: none. Output: logs memory or notice; returns None."""
         if self.memory is None:
             self.logger.info("Memory is empty")
             return
@@ -172,8 +173,5 @@ class CalculatorAppHandler:
     def _memory_clear(self) -> None:
         """Clear memory and persist it. Input: none. Output: sets `self.memory` to None, saves file; returns None."""
         self.memory = None
-        try:
-            self.history.save(self.data_file, self.memory)
-        except OSError as e:
-            self.logger.warning(f"Warning: could not save memory: {e}")
+        self._save_history("memory")
         self.logger.info("Memory cleared")
