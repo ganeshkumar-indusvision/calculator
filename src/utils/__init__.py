@@ -16,8 +16,8 @@ from src.utils.writer import JsonFileWriter
 build_parser = CliParser.build_parser
 
 __all__ = [
-    "CliParser",
     "DEFAULT_DIGIT_LIMIT",
+    "CliParser",
     "InvalidJobError",
     "JobNotFoundError",
     "JsonFileWriter",

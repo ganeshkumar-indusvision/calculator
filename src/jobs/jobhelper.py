@@ -1,8 +1,16 @@
 """Job manager helpers: submission, persistence, state transitions, and views."""
 
 from src.jobs import (
-    Calculation, Job, JobState, Path, configure_worker_logger,
-    json, logging, os, raise_job_error, time,
+    Calculation,
+    Job,
+    JobState,
+    Path,
+    configure_worker_logger,
+    json,
+    logging,
+    os,
+    raise_job_error,
+    time,
 )
 
 

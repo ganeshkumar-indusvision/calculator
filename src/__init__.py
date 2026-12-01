@@ -57,6 +57,7 @@ __all__ = [
     "Worker",
     "argparse",
     "build_parser",
+    "configure_app_logger",
     "dataclass",
     "json",
     "logging",

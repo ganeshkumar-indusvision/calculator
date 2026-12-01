@@ -1,7 +1,6 @@
 """Task runner application."""
 
-from src import Calculator, ScientificCalculator
-from src.apps.scaled_base import ScaledBase
+from src.apps import Calculator, ScaledBase, ScientificCalculator
 
 
 class ScaledCalculatorApp(ScaledBase):

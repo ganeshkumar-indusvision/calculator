@@ -16,11 +16,11 @@ from src.jobs.jobhelper import JobHelper
 from src.jobs.jobmanager import JobManager
 
 __all__ = [
+    "JOBS_FILE",
     "Calculation",
     "Enum",
     "History",
     "InvalidJobError",
-    "JOBS_FILE",
     "Job",
     "JobHelper",
     "JobManager",

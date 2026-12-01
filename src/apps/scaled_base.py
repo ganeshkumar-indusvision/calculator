@@ -1,10 +1,17 @@
 """Runner command registration, runtime state, and background job handlers."""
 
-from src import (
-    NUM_WORKERS, InvalidJobError, JobManager, JobNotFoundError,
-    JobState, Path, Utils, Worker, raise_job_error,
+from src.apps import (
+    NUM_WORKERS,
+    CalculatorApp,
+    InvalidJobError,
+    JobManager,
+    JobNotFoundError,
+    JobState,
+    Path,
+    Utils,
+    Worker,
+    raise_job_error,
 )
-from src.apps.calculator_app import CalculatorApp
 
 
 class ScaledBase(CalculatorApp):
