@@ -1,6 +1,6 @@
 """Logging and output formatting helpers."""
 
-from src.utils import DEFAULT_DIGIT_LIMIT, ScientificCalculator
+from src.apps.utils import DEFAULT_DIGIT_LIMIT, ScientificCalculator
 
 
 class ResultFormatter:

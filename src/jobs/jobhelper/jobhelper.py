@@ -3,13 +3,13 @@
 from src.jobs.jobhelper import (
     Calculation,
     Job,
-    JobNotFoundError,
     JobState,
     Path,
     configure_worker_logger,
     json,
     logging,
     os,
+    raise_job_error,
     time,
 )
 
@@ -62,7 +62,7 @@ class JobHelper:
         """
         with self.lock:
             if job_id not in self.jobs:
-                raise JobNotFoundError(job_id=job_id)
+                raise_job_error("not_found", job_id=job_id)
             return self.jobs[job_id]
 
     def record_calculation(self, op: str, operands: tuple, result: object, data_file: Path | None = None, memory: object = None) -> None:

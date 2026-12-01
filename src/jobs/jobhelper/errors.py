@@ -1,25 +1,40 @@
 """Job errors."""
 
 
-class JobNotFoundError(LookupError):
-    """Raised when a job id is not present in the manager."""
+def _make_error(name: str, base: type[Exception], builder):
+    """Create an Exception subclass from a message/attribute builder."""
+    def __init__(self, *args, **kwargs) -> None:
+        msg, attrs = builder(*args, **kwargs)
+        for key, value in attrs.items():
+            setattr(self, key, value)
+        base.__init__(self, msg)
 
-    def __init__(self, job_id: int) -> None:
-        """Store the missing id and build the message.
-        Input: `job_id` integer.
-        Output: initializes the LookupError; returns None.
-        """
-        self.job_id = job_id
-        super().__init__(f"No job with id {job_id}")
+    return type(name, (base,), {"__init__": __init__})
 
-class InvalidJobError(ValueError):
-    """Raised when a job submission has an invalid operation or operands."""
 
-    def __init__(self, op: str, reason: str) -> None:
-        """Store the operation and reason, then build the message.
-        Input: `op` command name, `reason` description.
-        Output: initializes the ValueError; returns None.
-        """
-        self.op = op
-        self.reason = reason
-        super().__init__(reason)
+JobNotFoundError = _make_error(
+    "JobNotFoundError",
+    LookupError,
+    lambda job_id: (f"No job with id {job_id}", {"job_id": job_id}),
+)
+InvalidJobError = _make_error(
+    "InvalidJobError",
+    ValueError,
+    lambda op, reason: (reason, {"op": op, "reason": reason}),
+)
+
+_ERROR_MAP = {
+    "not_found": JobNotFoundError,
+    "invalid": InvalidJobError,
+}
+
+
+def raise_job_error(tag: str, *args, **kwargs) -> None:
+    """Raise a job error by tag ('not_found' or 'invalid').
+    Input: `tag` error key plus positional/keyword arguments for that error.
+    Output: raises the matching exception; never returns.
+    """
+    err_cls = _ERROR_MAP.get(tag)
+    if err_cls is None:
+        raise ValueError(f"Unknown error tag: {tag!r}")
+    raise err_cls(*args, **kwargs)

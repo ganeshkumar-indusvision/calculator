@@ -1,9 +1,12 @@
-"""Calculator app helpers and shared imports."""
+"""Calculator app helpers."""
 
-import readline  # noqa: I001
-from decimal import Decimal, InvalidOperation
-
-from input.config import DATA_FILE, LOG_FILE
+from src import (  # noqa: I001
+    DATA_FILE,
+    LOG_FILE,
+    Decimal,
+    InvalidOperation,
+    readline,
+)
 from src.core import Calculator
 from src.history import Calculation, History
 from src.utils import configure_app_logger

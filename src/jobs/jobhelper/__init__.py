@@ -1,46 +1,29 @@
 """Job manager helpers and shared imports."""
 
-import json  # noqa: I001
-import logging
-import os
-import queue
-import threading
-import time
-from dataclasses import dataclass
-from enum import Enum
-from pathlib import Path
+from src import Enum, Path, dataclass, json, logging, os, time  # noqa: I001
+from src.history import Calculation
+from src.utils import configure_worker_logger
 
-from input.config import JOBS_FILE
-from src.core import ScientificCalculator
-from src.history import Calculation, History
-from src.utils import JsonFileWriter, configure_worker_logger
-
-from src.jobs.jobhelper.errors import InvalidJobError, JobNotFoundError
-from src.jobs.jobhelper.models import Job, JobState
+from src.jobs.jobhelper.errors import InvalidJobError, JobNotFoundError, raise_job_error
+from src.jobs.jobhelper.common import Job, JobState
 from src.jobs.jobhelper.views import JobViews
 from src.jobs.jobhelper.jobhelper import JobHelper
 
-
 __all__ = [
-    "JOBS_FILE",
     "Calculation",
     "Enum",
-    "History",
     "InvalidJobError",
     "Job",
     "JobHelper",
     "JobNotFoundError",
     "JobState",
     "JobViews",
-    "JsonFileWriter",
     "Path",
-    "ScientificCalculator",
     "configure_worker_logger",
     "dataclass",
     "json",
     "logging",
     "os",
-    "queue",
-    "threading",
+    "raise_job_error",
     "time",
 ]

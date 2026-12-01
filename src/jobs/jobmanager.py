@@ -2,7 +2,7 @@
 
 from typing import TYPE_CHECKING
 
-from src.jobs.jobhelper import (
+from src.jobs import (
     JOBS_FILE,
     History,
     Job,

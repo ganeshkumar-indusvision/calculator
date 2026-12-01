@@ -1,11 +1,6 @@
 """Calculation history with JSON persistence."""
 
-import json
-import threading
-from collections import namedtuple
-from pathlib import Path
-
-from src.utils import JsonFileWriter
+from src.history import JsonFileWriter, Path, json, namedtuple, threading
 
 Calculation = namedtuple("Calculation", ["op", "operands", "result"])
 
