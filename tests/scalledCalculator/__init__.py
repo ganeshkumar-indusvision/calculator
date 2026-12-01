@@ -22,7 +22,7 @@ from src import (
 )
 from src.launcher import main
 from src.utils import build_parser
-from tests.task_runner.data import (
+from tests.scalledCalculator.data import (
     JobManagerData,
     ScientificCalculatorData,
     UtilsData,

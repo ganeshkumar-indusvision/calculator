@@ -2,7 +2,9 @@
 
 PYTHON ?= python3
 PYTHONPYCACHEPREFIX ?= /tmp/pycache
+PYTHONDONTWRITEBYTECODE ?= 1
 export PYTHONPYCACHEPREFIX
+export PYTHONDONTWRITEBYTECODE
 
 # Run the complete test suite.
 test:
@@ -37,4 +39,4 @@ lint:
 
 # Remove generated Python cache files.
 clean:
-	rm -rf __pycache__
+	find . -name '__pycache__' -type d -exec rm -rf {} +

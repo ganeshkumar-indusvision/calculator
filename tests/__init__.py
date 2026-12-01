@@ -2,13 +2,16 @@
 
 import shutil
 import sys
+
+sys.dont_write_bytecode = True
+
 import threading
 import time
 import unittest
 from pathlib import Path
 
-import src
-from src import JobState, ScaledCalculatorApp
+import src  # noqa: E402
+from src import JobState, ScaledCalculatorApp  # noqa: E402
 
 __all__ = [
     "JobState",

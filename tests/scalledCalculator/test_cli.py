@@ -1,4 +1,4 @@
-from tests.task_runner import build_parser, main, patch, unittest
+from tests.scalledCalculator import build_parser, main, patch, unittest
 
 
 class TestCli(unittest.TestCase):
