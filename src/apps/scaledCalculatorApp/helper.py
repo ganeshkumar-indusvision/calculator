@@ -1,6 +1,6 @@
 """Runner runtime state and helper methods."""
 
-from src.apps.runnerhelper import (
+from src.apps.scaledCalculatorApp import (
     NUM_WORKERS,
     JobManager,
     Path,

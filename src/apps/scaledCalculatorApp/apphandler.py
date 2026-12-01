@@ -1,6 +1,6 @@
 """Runner command registration."""
 
-from src.apps.runnerhelper import CalculatorApp
+from src.apps.scaledCalculatorApp import CalculatorApp
 
 
 class RunnerAppHandler(CalculatorApp):

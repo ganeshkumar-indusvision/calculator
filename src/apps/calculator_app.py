@@ -1,6 +1,6 @@
 """Interactive calculator application."""
 
-from src.apps.calculatorapp import (
+from src.apps.calculatorApp import (
     Calculation,
     CalculatorAppHandler,
 )

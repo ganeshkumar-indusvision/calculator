@@ -1,6 +1,6 @@
 """Background job command handlers."""
 
-from src.apps.runnerhelper import (
+from src.apps.scaledCalculatorApp import (
     InvalidJobError,
     JobNotFoundError,
     JobState,
