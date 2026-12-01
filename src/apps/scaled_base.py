@@ -2,10 +2,9 @@
 
 from src import (
     NUM_WORKERS, InvalidJobError, JobManager, JobNotFoundError,
-    JobState, Path, Worker, raise_job_error,
+    JobState, Path, Utils, Worker, raise_job_error,
 )
 from src.apps.calculator_app import CalculatorApp
-from src.apps.utils import Utils
 
 
 class ScaledBase(CalculatorApp):

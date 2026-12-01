@@ -16,7 +16,7 @@ from src.jobs import (
 )
 
 if TYPE_CHECKING:
-    from src.apps.utils import Utils
+    from src.utils import Utils
 
 
 class JobManager(JobHelper):

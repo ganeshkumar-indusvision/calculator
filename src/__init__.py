@@ -24,11 +24,10 @@ from input.config import (
 )
 
 from src.core import Calculator, ScientificCalculator
-from src.utils import CliParser, build_parser, configure_app_logger
+from src.utils import CliParser, ResultFormatter, Utils, build_parser, configure_app_logger
 from src.history import Calculation, History
 from src.jobs import InvalidJobError, Job, JobManager, JobNotFoundError, JobState, raise_job_error
 from src.worker import Worker
-from src.apps.utils import ResultFormatter, Utils
 from src.apps import CalculatorApp, ScaledCalculatorApp
 
 __all__ = [

@@ -29,7 +29,7 @@ run:
 
 # Start the calculator application with background workers.
 run-worker:
-	$(PYTHON) main.py --worker
+	$(PYTHON) main.py scaled
 
 # Lint source, tests, and entrypoint.
 lint:
