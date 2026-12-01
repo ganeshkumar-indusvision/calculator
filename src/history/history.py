@@ -2,10 +2,12 @@
 
 import json
 import threading
+from collections import namedtuple
 from pathlib import Path
 
-from src.history.models import Calculation
 from src.utils import JsonFileWriter
+
+Calculation = namedtuple("Calculation", ["op", "operands", "result"])
 
 
 class History:

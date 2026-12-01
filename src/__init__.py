@@ -3,15 +3,15 @@
 import argparse
 import os
 
-from src.apps import CalculatorApp, ScaledCalculatorApp
-from src.apps.utils import ResultFormatter, Utils
-from src.config import (
+from input.config import (
     DATA_FILE,
     DEFAULT_DIGIT_LIMIT,
     JOBS_FILE,
     LOG_FILE,
     NUM_WORKERS,
 )
+from src.apps import CalculatorApp, ScaledCalculatorApp
+from src.apps.utils import ResultFormatter, Utils
 from src.core import Calculator, ScientificCalculator
 from src.history import Calculation, History
 from src.jobs import InvalidJobError, Job, JobManager, JobNotFoundError, JobState

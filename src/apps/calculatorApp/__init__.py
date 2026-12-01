@@ -3,7 +3,7 @@
 import readline  # noqa: I001
 from decimal import Decimal, InvalidOperation
 
-from src.config import DATA_FILE, LOG_FILE
+from input.config import DATA_FILE, LOG_FILE
 from src.core import Calculator
 from src.history import Calculation, History
 from src.utils import configure_app_logger

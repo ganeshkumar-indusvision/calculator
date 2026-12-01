@@ -2,9 +2,9 @@
 
 from pathlib import Path  # noqa: I001
 
+from input.config import NUM_WORKERS
 from src.apps.calculator_app import CalculatorApp
 from src.apps.utils import Utils
-from src.config import NUM_WORKERS
 from src.core import Calculator, ScientificCalculator
 from src.jobs import InvalidJobError, JobManager, JobNotFoundError, JobState
 from src.worker import Worker

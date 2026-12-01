@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from enum import Enum
 from pathlib import Path
 
-from src.config import JOBS_FILE
+from input.config import JOBS_FILE
 from src.core import ScientificCalculator
 from src.history import Calculation, History
 from src.utils import JsonFileWriter, configure_worker_logger

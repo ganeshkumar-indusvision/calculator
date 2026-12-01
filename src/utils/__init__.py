@@ -8,7 +8,7 @@ import sys
 import threading
 from pathlib import Path
 
-from src.config import DEFAULT_DIGIT_LIMIT
+from input.config import DEFAULT_DIGIT_LIMIT
 from src.core import ScientificCalculator
 from src.utils.cli import CliParser
 
