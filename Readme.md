@@ -16,6 +16,14 @@ Project 1 convers most of base implementation and project 2 covers implementaion
 
 
 
+## How to Run
+
+From the project root directory:
+
+- Simple calculator: `python main.py` (or `python main.py simple`, or `make run`)
+- Scaled multithreaded calculator: `python main.py scaled` (or `make run-worker`)
+- Run unit tests: `make test` (or `python -m unittest discover -s tests -t . -v`)
+
 ### CLI- Calculator
 
 
@@ -95,9 +103,9 @@ Multithreaded Calculator CLI was build based on project requirement [Docs](docs/
 Here is the simplest example on how to use this program.
 
 1. Used python version `Python 3.12.14` 
-2. Run the script by running.
+2. Run the script by running:
 ```shell
-(ml) gk@jarvis:~/indus/calculator$ python main.py --worker 
+(ml) gk@jarvis:~/indus/calculator$ python main.py scaled
 Loaded 104 past calculations from output/calculator_data.json
 Loaded 110 past jobs from output/jobs.json
 Python Calculator — type 'help' for commands
@@ -231,6 +239,16 @@ At first, when I ran the test with very light computation tasks and no lock, not
 When I looked up why no issue showed up, I learned that Python's thread context-switch interval can be configured and tested again with heavier computation. 
 
 After reducing the switch interval and increasing the workload, the problem immediately showed up: both the submit threads and worker threads crashed with RuntimeError: dictionary changed size during iteration inside the save method, because one thread was reading through the shared jobs dictionary while another was adding new jobs to it. With the lock enabled, every one of the 10 runs finished cleanly with 100 stored jobs and 100 history entries. This also taught me that Python threads are mainly useful for network calls or I/O tasks with very little computation, while shared state always needs a lock.
+
+How to run the manual concurrency test (`tests/manual_concurrency.py`):
+
+```shell
+# Run 10 times with locks enabled
+python3 -B -m tests.manual_concurrency
+
+# Run 10 times with locks disabled
+python3 -B -m tests.manual_concurrency --nolock
+```
 
 ```shell
 RuntimeError: dictionary changed size during iteration
