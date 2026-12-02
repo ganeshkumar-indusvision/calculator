@@ -1,4 +1,4 @@
-from tests.task_runner import (
+from tests.scalledCalculator import (
     History,
     JobManager,
     Path,

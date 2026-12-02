@@ -1,13 +1,9 @@
 """Task runner application."""
 
-from src.apps.runnerhelper import (
-    Calculator,
-    JobHandler,
-    ScientificCalculator,
-)
+from src.apps import Calculator, ScaledBase, ScientificCalculator
 
 
-class ScaledCalculatorApp(JobHandler):
+class ScaledCalculatorApp(ScaledBase):
     """A calculator that runs your calculations in the background using workers."""
 
     def __init__(self, data_file=None, log_file=None, jobs_file=None, num_workers: int | None = None) -> None:

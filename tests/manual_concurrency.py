@@ -52,7 +52,7 @@ def run(use_lock: bool, n_jobs: int = 100):
         app.history._lock = NoLock()
 
     threads = [
-        threading.Thread(target=app.manager.submit, args=("fact", (4000,)))
+        threading.Thread(target=app.manager.submit, args=("fact", (400,)))
         for _ in range(n_jobs)
     ]
     for t in threads:

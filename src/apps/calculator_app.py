@@ -1,13 +1,9 @@
 """Interactive calculator application."""
 
-from src.apps.calculatorapp import (
-    Calculation,
-    Calculator,
-    CalculatorAppHandler,
-)
+from src.apps import Calculation, CalculatorBase
 
 
-class CalculatorApp(CalculatorAppHandler):
+class CalculatorApp(CalculatorBase):
     """Reads commands from the user and prints results."""
 
     def __init__(self, data_file=None, log_file=None) -> None:
@@ -16,13 +12,6 @@ class CalculatorApp(CalculatorAppHandler):
         Output: sets app attributes and loads history; returns None.
         """
         super().__init__(data_file=data_file, log_file=log_file)
-
-    def _make_calculator(self) -> Calculator:
-        """Return the calculator instance; override to use a subclass.
-        Input: none.
-        Output: a Calculator instance.
-        """
-        return Calculator()
 
     def _display_result(self,op, operands, result):
         """Print one calculation result.
@@ -38,10 +27,7 @@ class CalculatorApp(CalculatorAppHandler):
         Output: appends to history, saves file; returns None.
         """
         self.history.add(Calculation(op, operands, result))
-        try:
-            self.history.save(self.data_file, self.memory)
-        except OSError as e:
-            self.logger.warning(f"Warning: could not save history: {e}")
+        self._save_history("history")
 
     def handle_command(self, command: str) -> None:
         """Parse and execute a single command.

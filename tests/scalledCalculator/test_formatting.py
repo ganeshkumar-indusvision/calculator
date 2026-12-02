@@ -1,4 +1,4 @@
-from tests.task_runner import (
+from tests.scalledCalculator import (
     DEFAULT_DIGIT_LIMIT,
     ScientificCalculator,
     Utils,

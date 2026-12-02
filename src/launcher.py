@@ -4,14 +4,13 @@ from src import CalculatorApp, ScaledCalculatorApp, build_parser
 
 
 def main(argv=None) -> int:
-    """Dispatch to the plain calculator or the worker-backed runner.
+    """Dispatch to the simple calculator or the scaled worker-backed runner.
     Input: `argv` optional argument list; parsed by `build_parser()`.
-    Output: runs CalculatorApp with no flag, else ScaledCalculatorApp with
-        `num_workers=args.worker`; returns exit status 0.
+    Output: runs CalculatorApp for 'simple' (default) or ScaledCalculatorApp for 'scaled'; returns 0.
     """
     args = build_parser().parse_args(argv)
-    if args.worker is None:
-        CalculatorApp().run()
+    if args.mode == "scaled":
+        ScaledCalculatorApp().run()
     else:
-        ScaledCalculatorApp(num_workers=args.worker).run()
+        CalculatorApp().run()
     return 0

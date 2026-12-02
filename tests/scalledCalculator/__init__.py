@@ -21,8 +21,8 @@ from src import (
     Worker,
 )
 from src.launcher import main
-from src.utils import build_parser, default_worker_count
-from tests.task_runner.data import (
+from src.utils import build_parser
+from tests.scalledCalculator.data import (
     JobManagerData,
     ScientificCalculatorData,
     UtilsData,
@@ -44,7 +44,6 @@ __all__ = [
     "UtilsData",
     "Worker",
     "build_parser",
-    "default_worker_count",
     "json",
     "logging",
     "main",

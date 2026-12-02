@@ -1,25 +1,28 @@
 """Job manager initialization."""
 
-from src.jobs.jobhelper import (
+from typing import TYPE_CHECKING
+
+from src.jobs import (
     JOBS_FILE,
     History,
     Job,
     JobHelper,
-    JobViews,
     JsonFileWriter,
     Path,
     ScientificCalculator,
-    Utils,
     logging,
     queue,
     threading,
 )
 
+if TYPE_CHECKING:
+    from src.utils import Utils
 
-class JobManager(JobHelper, JobViews):
+
+class JobManager(JobHelper):
     """Manage queued calculation jobs and their persisted state."""
 
-    def __init__(self, calculator: ScientificCalculator, history: History, utils: Utils, logger: logging.Logger, jobs_file: Path | None = None, data_file: Path | None = None) -> None:
+    def __init__(self, calculator: ScientificCalculator, history: History, utils: "Utils", logger: logging.Logger, jobs_file: Path | None = None, data_file: Path | None = None) -> None:
         """Set up job state, manager logger, and atomic writer.
         Input: `calculator`, `history`, `utils`, `logger`, optional `jobs_file` / `data_file`.
         Output: initializes manager attributes; returns None.
