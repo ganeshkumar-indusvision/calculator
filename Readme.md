@@ -299,3 +299,7 @@ But until there is practical application with real word use case there would no 
 I will be stright forword accepts use of LLM or Any AI Summay for mainly learning the intent and syntax correctly.
 
 Most of things are manually written / copied syntax from google, stack overflow. Those things i have tried to write it out in docs as well small testing with implementation was initially done in this repo [concurrency](https://github.com/ganeshkumar-indusvision/concurrency).
+
+
+
+

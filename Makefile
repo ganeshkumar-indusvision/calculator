@@ -1,4 +1,4 @@
-.PHONY: test test-calculator test-history test-app run run-worker lint clean
+.PHONY: test test-runner test-calculator test-history test-app run run-worker lint clean
 
 PYTHON ?= python3
 PYTHONPYCACHEPREFIX ?= /tmp/pycache
@@ -10,20 +10,21 @@ export PYTHONDONTWRITEBYTECODE
 test:
 	$(PYTHON) -m unittest discover -s tests -t . -v
 
-# Run the calculator arithmetic tests.
+# Run the scaled calculator / runner tests.
 test-runner:
-	$(PYTHON) -m unittest -v test_runner.py
+	$(PYTHON) -m unittest discover -s tests/scalledCalculator -t . -v
 
+# Run the calculator arithmetic tests.
 test-calculator:
-	$(PYTHON) -m unittest -v test_calculator.TestCalculator
+	$(PYTHON) -m unittest -v tests.calculator.test_operations
 
 # Run the history and persistence tests.
 test-history:
-	$(PYTHON) -m unittest -v test_calculator.TestHistory
+	$(PYTHON) -m unittest -v tests.calculator.test_history
 
 # Run the interactive application tests.
 test-app:
-	$(PYTHON) -m unittest -v test_calculator.TestCalculatorApp
+	$(PYTHON) -m unittest -v tests.calculator.test_calculator_app
 
 # Start the calculator application.
 run:
