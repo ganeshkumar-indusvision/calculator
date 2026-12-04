@@ -11,7 +11,7 @@ class ResultFormatter:
         Output: sets `self.calculator` and `self.memory`; returns None.
         """
         self.calculator = calculator
-        self.memory = None
+        self.memory: int | float | None = None
     def check_digit(self, value: int ) -> tuple[int, bool]:
         """Check if an integer exceeds the display digit limit.
         Input: integer `value`.

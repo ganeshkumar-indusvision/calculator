@@ -20,7 +20,7 @@ class CalculatorBase:
         self.data_file = data_file if data_file is not None else DATA_FILE
         self.log_file = log_file if log_file is not None else LOG_FILE
         self.history = History()
-        self.memory = None
+        self.memory: int | float | None = None
         self.running = True
         self._calculator_logger_init()
         self._load_history()
